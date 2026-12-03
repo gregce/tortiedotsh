@@ -145,6 +145,12 @@ export const docsNavGroups: DocsNavGroup[] = [
         description: "Pair Tortie for iPhone with your Mac to check on sessions and answer them while you are away.",
         searchTerms: "iphone ios phone mobile testflight beta pair pairing tailscale funnel allow face id",
       },
+      {
+        title: "Shared projects",
+        href: "/docs/shared-projects/",
+        description: "Let another Mac read a project's Claude Code sessions by a link, and type into them once you allow it.",
+        searchTerms: "share sharing shared join joining link invite tortie link second mac another mac other mac read only read and write remove leave cancel collaborate pair claude code",
+      },
     ],
   },
   {
@@ -263,6 +269,7 @@ export const docsPages: DocPage[] = [
             ["Work review", "Catch Me Up, attention signals, diffs, history, and saved output help you return without supervising every terminal."],
             ["Inspectable agent context", "The Context view shows the skills, MCP servers, hooks, plugins, and instruction files an agent will load."],
             ["Remote projects", "Opens folders and runs agents on another Mac or a Linux machine over SSH, and saves and commits there as it does on your Mac."],
+            ["Shared projects", "Lets another Mac read a project's Claude Code sessions by a link, and type into them once you allow it."],
           ] },
         ],
       },
@@ -556,6 +563,7 @@ export const docsPages: DocPage[] = [
             "Review changes made by a session on another machine when that machine is answering.",
             "Copy the session's working-directory path.",
             "End a live session or remove an ended record. Both actions ask before changing anything.",
+            "A session another Mac shares with you offers only its copy rows. Ending, renaming and restarting it stay with that Mac.",
           ] },
           { type: "note", title: "Unknown means Tortie waits", html: "If a session server does not answer, Tortie keeps read-only actions and withholds actions that could start, stop, rename, or duplicate work. It does not guess that the session ended." },
         ],
@@ -629,7 +637,8 @@ export const docsPages: DocPage[] = [
         title: "Find actions where the object lives",
         blocks: [
           { type: "table", headers: ["Surface", "Useful context-menu actions"], rows: [
-            ["Project tab", "Close the project tab without ending its sessions."],
+            ["Project tab", "Share a project on your Mac with another Mac, or close the project tab without ending its sessions."],
+            ["Shared with row", "Set a Mac that joined your project to Read or Read and write, or remove it."],
             ["File tree", "Open, keep in a new tab, open with another app, create, rename, duplicate, move to Trash, reveal, and copy paths."],
             ["Editor tab", "Close this or other tabs, keep a preview open, copy paths, and reveal the file in Finder."],
             ["Search result", "Open a preview or new tab, expand matches, copy matching lines, and copy paths."],
@@ -638,6 +647,7 @@ export const docsPages: DocPage[] = [
             ["Commit", "Open changes, open on GitHub, check out, branch, tag, cherry-pick, or copy the commit ID and message."],
             ["Context entry", "Open its source, reveal it, copy details, check an MCP connection, or manage a user-owned skill."],
           ] },
+          { type: "paragraph", html: "Share Project… and Join a Shared Project… are also in the File menu, and Join a Shared Project… is in the + menu beside the project tabs. <a href=\"/docs/shared-projects/\">Shared projects</a> explains both." },
         ],
       },
       {
@@ -1113,6 +1123,7 @@ export const docsPages: DocPage[] = [
             ["Appearance", "Highlight colour, contrast, and the terminal and editor font, including a family of your own."],
             ["Machines", "Adding a machine from your tailnet or by its address, SSH keys, remote capabilities, and agent availability."],
             ["Phone", "The three steps that pair <a href=\"/docs/your-iphone/\">Tortie for iPhone</a>, the switch that lets your phone reach this Mac, and the phones you have paired."],
+            ["Shared Projects", "The projects you share, each Mac that joined them at Read or Read and write, the links nobody has used yet, and the projects this Mac joined. See <a href=\"/docs/shared-projects/\">Shared projects</a>."],
             ["Catch Me Up", "The optional agent and model that write one-line project summaries."],
             ["Architecture", "The switch that shows Architecture at all, and the agent and model that fill in a contract."],
             ["Diagnostics", "Temporary debug logging and a readable support report."],
@@ -1244,6 +1255,7 @@ export const docsPages: DocPage[] = [
           { type: "paragraph", html: "A remote folder becomes a normal project tab. You can start and restore sessions there, browse files, use Quick Open and content search, review diffs and history, and inspect GitHub Actions." },
           { type: "paragraph", html: "Remote sessions live in that machine's own private tmux server. Tortie connects over SSH and attaches the session into your local window. The bundled local tmux binary is not copied to the remote machine, so the remote host must already have tmux installed. These sessions scroll back like the ones on your Mac." },
           { type: "paragraph", html: "Remote conversation restoration runs only when Tortie has an exact recorded conversation identifier and resume command. Remote SpecStory capture is not supported." },
+          { type: "note", title: "A shared project is not a remote machine", html: "A <a href=\"/docs/shared-projects/\">shared project</a> lets another Mac join your Claude Code sessions by a link, with no SSH. The sessions keep running on your Mac." },
         ],
       },
       {
@@ -1317,6 +1329,7 @@ export const docsPages: DocPage[] = [
             { title: "Scan and allow.", html: "Scan the code with the app, check that the six groups match on both screens, and press <strong>Allow</strong> on your Mac." },
           ] },
           { type: "paragraph", html: "To pair another Mac, open Settings, then Phone, on that Mac, and tap <strong>Pair another Mac</strong> in the phone's Settings. Your phone can pair with up to four Macs." },
+          { type: "paragraph", html: "Publishing this Mac also lets you share a project's Claude Code sessions with another Mac. See <a href=\"/docs/shared-projects/\">Shared projects</a>." },
         ],
       },
       {
@@ -1336,6 +1349,136 @@ export const docsPages: DocPage[] = [
     ],
   },
   {
+    path: "/docs/shared-projects/",
+    slug: "shared-projects",
+    title: "Shared projects",
+    description: "Let another Mac read a project's Claude Code sessions by a link, and type into them once you allow it.",
+    lead: "Send a link, and another Mac can follow the Claude Code sessions in one of your projects. You decide whether it may type.",
+    sections: [
+      {
+        id: "what-it-is",
+        title: "What it is",
+        blocks: [
+          { type: "paragraph", html: "Sharing a project lets another Mac read its Claude Code sessions while they keep running on your Mac. You make a link and send it. The first Mac to open it and press Join gets a tab of those sessions, which it can watch live and scroll back. It can type into them only after you set it to Read and write." },
+        ],
+      },
+      {
+        id: "requirements",
+        title: "What you need",
+        blocks: [
+          { type: "list", items: [
+            "Tortie 0.119.0 or later on both Macs.",
+            "On your Mac, the door turned on: the same connection your iPhone uses. In Settings, then Phone, finish the first two steps: Tailscale on this Mac and Publish this Mac. You do not need to pair a phone. <a href=\"/docs/your-iphone/\">Your iPhone</a> has the steps.",
+            "Your Mac awake, with Tortie open, whenever the other Mac joins or reads.",
+            "Nothing extra on the other Mac. It does not need Tailscale. It reaches your Mac at the address in the link.",
+            "Claude Code sessions in the project. You can share before you start one, and a session you start later appears on the other Mac by itself.",
+          ] },
+        ],
+      },
+      {
+        id: "share",
+        title: "Share a project",
+        blocks: [
+          { type: "steps", items: [
+            { title: "Open the share sheet.", html: "Right-click the project's tab and choose Share Project…, or choose Share Project… from the File menu with the project in front. Only a project on your Mac can be shared." },
+            { title: "Read the line.", html: "The sheet shows one line naming the project, its folder and the minute the link stops working, a day from now. For example: “Lets the first Mac that opens your link before Thu 16:02 read your Claude Code sessions of app (/Users/you/app).”" },
+            { title: "Make the link.", html: "Press <strong>Make link</strong>, then <strong>Copy</strong>. Nothing is shared until you press Make link." },
+            { title: "Send it.", html: "Send the link to the one person you mean, in any app you like." },
+          ] },
+          { type: "paragraph", html: "If the door is not on, the sheet says “Turn on the door in Phone first.” and offers <strong>Open Phone</strong>." },
+          { type: "paragraph", html: "A link lets one Mac in. For another Mac, make another link, or press <strong>Invite a Mac</strong> in Settings, then Shared Projects. That page also lists each link nobody has used yet, with <strong>Copy link</strong> and <strong>Cancel invite</strong>." },
+        ],
+      },
+      {
+        id: "join",
+        title: "Join from the other Mac",
+        blocks: [
+          { type: "steps", items: [
+            { title: "Open the link.", html: "Click it, and Tortie opens with the join sheet filled in. Or choose Join a Shared Project… from the File menu or the + menu beside the project tabs, and paste the link." },
+            { title: "Check the sheet.", html: "Project and From show what the link says: the project's name and your Mac's name. You get says Sessions, to read. Nothing is sent to your Mac before Join." },
+            { title: "Press Join.", html: "A sheet shows each step. While it looks for your Mac, it says “The first time can take a few minutes.”" },
+            { title: "Open a session.", html: "A tab opens with the project's Claude Code sessions, each with a badge naming your Mac. Open one to watch it live. Scroll up with the wheel or <kbd>⇧PgUp</kbd> to read back, and scroll to the bottom to go live again." },
+          ] },
+          { type: "paragraph", html: "A strip above the session begins “Read only.” until your Mac lets it write. The other Mac can select and copy text, and nothing it types or pastes is sent." },
+          { type: "paragraph", html: "Closing the tab keeps the join. On the other Mac, Settings, then Shared Projects, lists it under Joined with <strong>Open</strong> and <strong>Leave</strong>." },
+        ],
+      },
+      {
+        id: "read-and-write",
+        title: "Let the other Mac type",
+        blocks: [
+          { type: "paragraph", html: "On your Mac, open Settings, then Shared Projects, and press <strong>Read and write</strong> beside the Mac. A confirmation shows the line you are agreeing to. Press <strong>Allow</strong>. Pressing <strong>Read</strong> takes it back at once, with no confirmation." },
+          { type: "list", items: [
+            "Typing reaches the session as if it were typed at your Mac, including Return, Delete, Escape, Tab, the arrows, Page Up, Page Down and Control keys. <kbd>⇧Return</kbd>, Forward Delete, Home, End and the function keys send nothing.",
+            "<kbd>⌘V</kbd> pastes up to 16 KB at a time. A longer paste sends nothing.",
+            "Pressing a number answers a numbered question from Claude Code.",
+            "When the session is idle at an empty prompt, a message line appears at its foot. Return sends the whole line, and Escape clears it.",
+          ] },
+          { type: "paragraph", html: "After the other Mac writes to a session, that session's header on your Mac shows which Mac wrote and when." },
+          { type: "paragraph", html: "When your sessions sit down the right, a Shared with list under them shows each Mac that joined the project, with its level. Right-click a Mac there to change its level or remove it." },
+        ],
+      },
+      {
+        id: "stop-sharing",
+        title: "Stop sharing",
+        blocks: [
+          { type: "list", items: [
+            "Press <strong>Remove</strong> on the notice that says a Mac joined.",
+            "Press <strong>Remove</strong> beside the Mac in Settings, then Shared Projects.",
+            "Right-click the Mac in the Shared with list and choose Remove…, which asks first.",
+            "Press <strong>Cancel invite</strong> to stop a link nobody has used, on the share sheet or in Settings, then Shared Projects.",
+            "On the other Mac, press <strong>Leave</strong> in Settings, then Shared Projects. Your Mac lists it until you remove it.",
+          ] },
+          { type: "paragraph", html: "Remove works at once. The other Mac can no longer read or type, and its strip says your Mac is not answering. The other Mac is also listed with your phones in Settings, then Phone, where Remove does the same. Closing the project on your Mac does not stop sharing." },
+        ],
+      },
+      {
+        id: "what-is-shared",
+        title: "What is shared and what is not",
+        blocks: [
+          { type: "list", items: [
+            "Only the Claude Code sessions of that one project on your Mac. Shells, other agents, other projects and sessions on your remote machines are never shared.",
+            "Read lets the other Mac read those sessions: their screens, what scrolled past, and their conversations. Read and write adds typing, pasting, answering questions and sending messages.",
+            "A link gives Read only. Read and write needs your Allow on your Mac.",
+            "Neither level lets the other Mac start, end, remove or rename a session. New sessions start on your Mac.",
+            "Your Mac checks every request from the other Mac against these limits.",
+            "Your phone works as before. The same door serves both.",
+          ] },
+        ],
+      },
+      {
+        id: "safety",
+        title: "Keep it safe",
+        blocks: [
+          { type: "list", items: [
+            "A link works once, for the first Mac that presses Join with it, until the minute on its line or until you cancel it.",
+            "Whoever uses it first joins, so send it only to the person you mean, and treat it like a password until it is used.",
+            "When a Mac joins, your Mac shows a notice with the name that Mac gave itself and the project, and <strong>Remove</strong>. If you did not expect it, press Remove.",
+            "If the person you sent it to sees “This link no longer works.”, someone may have used it first. Look in Settings, then Shared Projects, and remove any Mac you do not expect.",
+            "At Read and write the other Mac can tell Claude Code what to do and answer its questions, and Claude Code does that work on your Mac. Allow it only for someone you trust with that.",
+            "On the join sheet, Project and From are only what the link says. Join only links from people you know.",
+            "The other Mac checks the project and session names your Mac sends, and draws no control character or text-direction override in them.",
+          ] },
+        ],
+      },
+      {
+        id: "limits",
+        title: "Know the current limits",
+        blocks: [
+          { type: "list", items: [
+            "The other Mac watches at most two sessions live at once. A third on screen waits its turn and keeps its last picture meanwhile.",
+            "Clicking a link opens Tortie only in a release of Tortie. In a copy you built yourself, inside Tortie itself, or where a chat app does not make the link clickable, choose Join a Shared Project… and paste it.",
+            "A shared tab holds sessions only. It has no files, search, source control or Context, and no new session starts there.",
+            "Files cannot be dropped into a shared session.",
+            "The other Mac scrolls back up to 3,000 lines, and draws each session at the size it has on your Mac.",
+            "At most eight links can be open at once.",
+            "If you move the project's folder, the other Mac sees no sessions.",
+          ] },
+        ],
+      },
+    ],
+  },
+  {
     path: "/docs/supported-agents/",
     slug: "supported-agents",
     title: "Supported agents",
@@ -1347,7 +1490,7 @@ export const docsPages: DocPage[] = [
         title: "Launchable agents",
         blocks: [
           { type: "table", headers: ["Agent", "Current note"], rows: [
-            ["Claude Code", "Launch, activity, resume, attachments, and Catch Me Up integration."],
+            ["Claude Code", "Launch, activity, resume, attachments, and Catch Me Up integration. Its sessions are the only ones a <a href=\"/docs/shared-projects/\">shared project</a> shares."],
             ["Cursor CLI", "Launchable terminal agent. Some attachment behavior is inferred."],
             ["Codex CLI", "Launch, activity, resume, attachments, and Catch Me Up integration."],
             ["Gemini CLI", "Launch and resume machinery exist; full resume round-trip remains unproven."],
