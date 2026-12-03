@@ -2,6 +2,35 @@
   "sourceUrl": "https://raw.githubusercontent.com/gregce/tortie/main/CHANGELOG.md",
   "releases": [
     {
+      "version": "0.119.0",
+      "date": "2026-12-03",
+      "summary": "This release lets you share a project's Claude Code sessions with another Mac. The other Mac joins with a link you send, watches those sessions live, and types into them once you allow it.",
+      "sections": [
+        {
+          "title": "Added",
+          "items": [
+            {
+              "text": "Share a project's Claude Code sessions with another Mac: Share Project… makes a link good for 24 hours, the first Mac to open it can read those sessions, and once you set that Mac to Read and write in Settings, Shared Projects, it can type into them too. It uses the same connection as your iPhone, so turn that on in Settings, Phone first",
+              "commits": [
+                {
+                  "hash": "52545d27",
+                  "url": "https://github.com/gregce/tortie/commit/52545d27"
+                },
+                {
+                  "hash": "b7ed8aac",
+                  "url": "https://github.com/gregce/tortie/commit/b7ed8aac"
+                },
+                {
+                  "hash": "4733b95f",
+                  "url": "https://github.com/gregce/tortie/commit/4733b95f"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.118.0",
       "date": "2026-11-25",
       "summary": "This release makes the Antigravity usage card say whose plan it is and what its two groups are.",
