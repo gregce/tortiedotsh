@@ -2,6 +2,36 @@
   "sourceUrl": "https://raw.githubusercontent.com/gregce/tortie/main/CHANGELOG.md",
   "releases": [
     {
+      "version": "0.121.0",
+      "date": "2026-12-06",
+      "summary": "This release makes the sharing pages in Settings explain themselves. With nothing shared yet, Shared Projects says what each mode does and lets you start a share from there, and Remote Access now holds Phone beside Machines and Shared Projects.",
+      "sections": [
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "With nothing shared yet, Settings, Shared Projects now says what Sessions and Orchestrator each let another person's Mac do, and Share a Project… starts a share from there for a project open on this Mac",
+              "commits": [
+                {
+                  "hash": "f725c049",
+                  "url": "https://github.com/gregce/tortie/commit/f725c049"
+                }
+              ]
+            },
+            {
+              "text": "Settings now groups Phone with Machines and Shared Projects under Remote Access, at the bottom of the sidebar, and Diagnostics sits above that group",
+              "commits": [
+                {
+                  "hash": "5a820760",
+                  "url": "https://github.com/gregce/tortie/commit/5a820760"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.120.0",
       "date": "2026-12-04",
       "summary": "This release lets two Macs run one project's orchestrator together: the Mac that joins sets itself up from your link, and each Mac sees the other's sessions and who holds each phase. Sharing also moves into Settings under Remote Access, beside Machines, and can turn its connection on where you are.",
