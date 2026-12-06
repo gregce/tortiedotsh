@@ -1114,7 +1114,7 @@ export const docsPages: DocPage[] = [
         id: "settings-map",
         title: "Find the setting you need",
         blocks: [
-          { type: "paragraph", html: "Settings lists its sections down the left in this order. Machines and Shared Projects sit together under <strong>Remote Access</strong>, directly below Phone." },
+          { type: "paragraph", html: "Settings lists its sections down the left in this order. Phone, Machines and Shared Projects sit together under <strong>Remote Access</strong>, at the bottom." },
           { type: "table", headers: ["Section", "What it controls"], rows: [
             ["General", "Open at login, default agent, split-exit focus, the optional <code>tortie</code> shell command, updates, live scrollback, and saved scrollback."],
             ["Agents", "Installed-agent detection on this Mac and configured machines, version and path details, custom definitions, re-scan, and the Claude and Codex usage meters."],
@@ -1124,10 +1124,10 @@ export const docsPages: DocPage[] = [
             ["Appearance", "Highlight colour, contrast, and the terminal and editor font, including a family of your own."],
             ["Catch Me Up", "The optional agent and model that write one-line project summaries."],
             ["Architecture", "The switch that shows Architecture at all, and the agent and model that fill in a contract."],
+            ["Diagnostics", "Temporary debug logging and a readable support report."],
             ["Phone", "The three steps that pair <a href=\"/docs/your-iphone/\">Tortie for iPhone</a>, the switch that lets your phone reach this Mac, and the phones you have paired. Shared projects use the same connection."],
             ["Machines", "Adding a machine from your tailnet or by its address, SSH keys, remote capabilities, and agent availability."],
             ["Shared Projects", "The projects you share and each Mac that joined them, unused links, builder keys for an orchestrator, and the projects this Mac joined. With the connection off, you can turn it on here. See <a href=\"/docs/shared-projects/\">Shared projects</a>."],
-            ["Diagnostics", "Temporary debug logging and a readable support report."],
           ] },
         ],
       },
