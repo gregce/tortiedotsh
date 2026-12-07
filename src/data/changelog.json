@@ -2,6 +2,41 @@
   "sourceUrl": "https://raw.githubusercontent.com/gregce/tortie/main/CHANGELOG.md",
   "releases": [
     {
+      "version": "0.123.0",
+      "date": "2026-12-07",
+      "summary": "This release lets a shared project's Sessions link include your shell sessions as well as every agent's, as your phone already sees them. Joining an Orchestrator project again after leaving it now just works, with no folder to delete by hand.",
+      "sections": [
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "A shared project's Sessions link now also shows the other Mac the project's shell sessions on this Mac, and lets it type into them once you allow it. A Mac or link shared before this version keeps what it had until you share again, and a Mac on 0.121.0 or older shows those shells as Claude Code sessions",
+              "commits": [
+                {
+                  "hash": "914c4892",
+                  "url": "https://github.com/gregce/tortie/commit/914c4892"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Joining a shared project again after leaving it no longer stops at Start: the code now goes into a fresh copy beside the one the first join used, and that old copy is left as it was until you remove it",
+              "commits": [
+                {
+                  "hash": "680531bd",
+                  "url": "https://github.com/gregce/tortie/commit/680531bd"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.122.0",
       "date": "2026-12-07",
       "summary": "This release lets a shared project's Sessions link reach every agent's sessions, not just Claude Code's, so the other Mac sees and types into Codex, Gemini and the rest as your phone does. Joining from a clicked link also now shows that the link arrived.",
