@@ -2,6 +2,41 @@
   "sourceUrl": "https://raw.githubusercontent.com/gregce/tortie/main/CHANGELOG.md",
   "releases": [
     {
+      "version": "0.122.0",
+      "date": "2026-12-07",
+      "summary": "This release lets a shared project's Sessions link reach every agent's sessions, not just Claude Code's, so the other Mac sees and types into Codex, Gemini and the rest as your phone does. Joining from a clicked link also now shows that the link arrived.",
+      "sections": [
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "A shared project's Sessions link now lets the other Mac see every agent's sessions in that project, not just Claude Code's, and type into them once you allow it. A Mac or link shared before this version keeps Claude Code's alone until you share again, and a Mac on an older version that joins a new link marks every session as Claude Code's",
+              "commits": [
+                {
+                  "hash": "a115f26e",
+                  "url": "https://github.com/gregce/tortie/commit/a115f26e"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Opening an invite link on the Mac that joins now shows the link in the Join sheet's Invite link box, with its secret hidden, so it no longer looks as if the link did not arrive",
+              "commits": [
+                {
+                  "hash": "b1ba9efa",
+                  "url": "https://github.com/gregce/tortie/commit/b1ba9efa"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.121.0",
       "date": "2026-12-06",
       "summary": "This release makes the sharing pages in Settings explain themselves. With nothing shared yet, Shared Projects says what each mode does and lets you start a share from there, and Remote Access now holds Phone beside Machines and Shared Projects.",
