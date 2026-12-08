@@ -2,6 +2,27 @@
   "sourceUrl": "https://raw.githubusercontent.com/gregce/tortie/main/CHANGELOG.md",
   "releases": [
     {
+      "version": "0.124.0",
+      "date": "2026-12-07",
+      "summary": "This release puts the projects your Mac has joined on your phone, so you can follow and answer another person's shared sessions away from your desk. It needs phone build 14.",
+      "sections": [
+        {
+          "title": "Added",
+          "items": [
+            {
+              "text": "Your phone now shows the projects your Mac joined, their sessions listed under the Mac that shares them, and you can open and read them and type into them where that Mac lets yours write. It needs the new phone build, and a joined project shows only while its tab is open on your Mac",
+              "commits": [
+                {
+                  "hash": "510ff021",
+                  "url": "https://github.com/gregce/tortie/commit/510ff021"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.123.0",
       "date": "2026-12-07",
       "summary": "This release lets a shared project's Sessions link include your shell sessions as well as every agent's, as your phone already sees them. Joining an Orchestrator project again after leaving it now just works, with no folder to delete by hand.",
