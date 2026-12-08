@@ -2,6 +2,31 @@
   "sourceUrl": "https://raw.githubusercontent.com/gregce/tortie/main/CHANGELOG.md",
   "releases": [
     {
+      "version": "0.125.0",
+      "date": "2026-12-08",
+      "summary": "This release lets a Mac that joins a shared project browse its files and read its git history, read only, beside the sessions it already sees. Both Macs need this version, and the owner shares the project again to turn it on.",
+      "sections": [
+        {
+          "title": "Added",
+          "items": [
+            {
+              "text": "A project you share for its sessions can now include its files and git history, which the other Mac browses read only in its Explorer and Source Control and sees update while its tab is open, with nothing copied to its disk. It is on by default on the share sheet and a project shared before needs sharing again, while ignored files such as `.env` are never shown",
+              "commits": [
+                {
+                  "hash": "8cf6e2aa",
+                  "url": "https://github.com/gregce/tortie/commit/8cf6e2aa"
+                },
+                {
+                  "hash": "61e812dd",
+                  "url": "https://github.com/gregce/tortie/commit/61e812dd"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.124.0",
       "date": "2026-12-07",
       "summary": "This release puts the projects your Mac has joined on your phone, so you can follow and answer another person's shared sessions away from your desk. It needs phone build 14.",
