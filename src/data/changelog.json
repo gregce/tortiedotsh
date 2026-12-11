@@ -2,6 +2,45 @@
   "sourceUrl": "https://raw.githubusercontent.com/gregce/tortie/main/CHANGELOG.md",
   "releases": [
     {
+      "version": "0.126.0",
+      "date": "2026-12-11",
+      "summary": "This release lets a Mac that joins a shared project as an orchestrator use a copy of the code it already has. Files opened from another Mac or a shared project now show the file itself instead of an empty diff.",
+      "sections": [
+        {
+          "title": "Added",
+          "items": [
+            {
+              "text": "Joining a project as an orchestrator can now use a copy of its code you already have, one Tortie has open or a folder you pick, instead of cloning another, and nothing in your copy changes but Tortie's own shared folder. Without a pick Tortie uses only the copy in your home folder named for the project, and clones a fresh one otherwise",
+              "commits": [
+                {
+                  "hash": "60d3ec02",
+                  "url": "https://github.com/gregce/tortie/commit/60d3ec02"
+                },
+                {
+                  "hash": "fdb24921",
+                  "url": "https://github.com/gregce/tortie/commit/fdb24921"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "A file opened from the Explorer of a project on another Mac, or of a project shared with you, now shows the file itself (a shared project's markdown rendered) instead of an empty \"No changes\" diff, and opens as a diff only when the Explorer marks it changed. A link in a markdown file on another Mac now opens that Mac's file, not the same path on this one",
+              "commits": [
+                {
+                  "hash": "fe7d46bf",
+                  "url": "https://github.com/gregce/tortie/commit/fe7d46bf"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.125.0",
       "date": "2026-12-08",
       "summary": "This release lets a Mac that joins a shared project browse its files and read its git history, read only, beside the sessions it already sees. Both Macs need this version, and the owner shares the project again to turn it on.",
