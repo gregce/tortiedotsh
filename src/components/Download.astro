@@ -3,36 +3,70 @@ import AppleMark from "./AppleMark.astro";
 import { TORTIE_IPHONE_URL, TORTIE_MACOS_DOWNLOAD_URL } from "../data/site-links";
 ---
 
-<section class="download" id="download">
-  <picture class="download-art" aria-hidden="true">
-    <source srcset="/illustrations/pixel-tortie/09-open-source-grove-wide.avif" type="image/avif" />
-    <img src="/illustrations/pixel-tortie/09-open-source-grove-wide.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+<section class="download" id="download" aria-labelledby="download-title">
+  <picture class="download-art" data-midnight aria-hidden="true">
+    <img src="/marketing/after-hours/midnight.webp" alt="" width="1860" height="846" loading="lazy" decoding="async"
+      srcset="/marketing/after-hours/midnight-960.webp 960w, /marketing/after-hours/midnight.webp 1860w" sizes="100vw" />
   </picture>
   <div class="container download-layout">
-    <div class="download-copy"><h2>Open source.<br />Built for real work.</h2><p>Free under the Apache 2.0 license and built in public.</p></div>
-    <div class="download-actions">
-      <div class="download-action"><a class="btn btn-primary" href={TORTIE_MACOS_DOWNLOAD_URL}><AppleMark /> Download for macOS</a><p>macOS 15.7.9 or later · Apple silicon</p></div>
-      <div class="download-action download-action-iphone"><a class="btn btn-outline" href={TORTIE_IPHONE_URL}>Tortie for iPhone · Join the beta</a><p>Needs Tortie on your Mac · iOS 18.1 or later</p></div>
+    <div class="download-copy">
+      <h2 id="download-title">Open source.<br /><em>Built for real work.</em></h2>
+      <p>Free under the Apache 2.0 license and built in public.</p>
+      <div class="download-actions">
+        <div>
+          <a class="btn btn-primary" href={TORTIE_MACOS_DOWNLOAD_URL}><AppleMark /> Download for macOS</a>
+          <p>macOS 15.7.9 or later · Apple silicon</p>
+        </div>
+        <div>
+          <a class="btn btn-outline" href={TORTIE_IPHONE_URL}>Tortie for iPhone · Join the beta</a>
+          <p>Needs Tortie on your Mac · iOS 18.1 or later</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .download { position: relative; isolation: isolate; overflow: hidden; padding: clamp(64px, 8vw, 96px) 0 clamp(48px, 6vw, 72px); }
-  .download::after { position: absolute; z-index: -1; inset: 0; background: var(--bg-marketing); content: ""; opacity: .42; }
-  .download-art { position: absolute; z-index: -2; inset: 0; }
-  .download-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 54%; filter: brightness(1.12) saturate(1.06); }
-  .download-layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 5vw, 56px) 0; }
-  .download-copy, .download-actions { grid-column: 3; padding-left: clamp(24px, 4vw, 48px); }
-  /* The macOS action stays first and blue, exactly where it was; the iPhone
-     action is the outline secondary under it, never a second blue one. */
-  .download-actions { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--space-8); }
-  .download h2 { margin: 0; font-size: clamp(28px, 3.5vw, 46px); line-height: 1.06; letter-spacing: -.025em; }
-  .download p { max-width: 42ch; margin: var(--space-6) 0 0; color: var(--text-secondary); }
-  .download-action { text-align: center; }
-  .download-action .btn { gap: var(--space-5); }
-  .download-action p { margin: var(--space-5) 0 0; color: var(--text-muted); font-size: 12px; }
-  .download-action-iphone { max-width: 100%; }
-  .download-action-iphone .btn { max-width: 100%; height: auto; min-height: 44px; padding-block: var(--space-3); white-space: normal; text-wrap: balance; }
-  @media (max-width: 720px) { .download { padding-block: 56px 48px; } .download::after { opacity: .56; } .download-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-9); } .download-copy, .download-actions { grid-column: 1; padding-left: 0; } .download-actions { flex-direction: column; gap: var(--space-7); } .download-action, .download-action .btn { width: 100%; } }
+  .download {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    align-items: center;
+    min-height: clamp(535px, 42vw, 780px);
+    background: #14051a;
+  }
+  .download-art { position: absolute; z-index: -1; inset: -34px -3px; pointer-events: none; }
+  .download-art img { width: 100%; height: 100%; object-fit: cover; object-position: 34% center; }
+  .download-layout { display: flex; justify-content: flex-end; padding-block: 72px; }
+  .download-copy { width: 38%; min-width: 400px; }
+  h2 { font-size: clamp(45px, 4.3vw, 64px); line-height: 1.03; text-wrap: initial; }
+  em { color: var(--accent); }
+  .download-copy > p { max-width: 34ch; margin-top: 18px; font-size: 17px; line-height: 1.5; }
+  .download-actions { display: grid; gap: 22px; margin-top: 34px; width: max-content; max-width: 100%; }
+  .download-actions .btn { width: 100%; }
+  .download-actions p { margin-top: 8px; text-align: center; color: var(--text-muted); font-size: 12px; }
+  @media (min-width: 701px) and (max-width: 1050px) {
+    .download-copy { min-width: 0; width: 43%; }
+    h2 { font-size: 41px; }
+    .download-art img { object-position: 40% center; }
+    .download-art { mask-image: linear-gradient(to right, black 42%, #0004 64%, transparent); }
+  }
+  @media (max-width: 700px) {
+    .download { display: flex; flex-direction: column; min-height: 0; }
+    .download-art {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      aspect-ratio: 1.4;
+      margin-bottom: -26px;
+      mask-image: linear-gradient(black 79%, transparent);
+    }
+    .download-art img { position: absolute; object-position: 5% center; }
+    .download-layout { padding-block: 22px 56px; }
+    .download-copy { min-width: 0; width: 100%; text-align: center; }
+    h2 { font-size: clamp(35px, 8vw, 46px); }
+    .download-copy > p { margin: 13px auto 0; font-size: 16px; }
+    .download-actions { margin-inline: auto; margin-top: 28px; }
+  }
 </style>

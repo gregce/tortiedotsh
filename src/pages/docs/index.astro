@@ -18,9 +18,9 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title={page.title + " — Tortie docs"} description={page.description} canonicalPath={page.path} bodyClass="docs-body" themeColor="#000000">
+<BaseLayout title={page.title + " — Tortie docs"} description={page.description} canonicalPath={page.path} bodyClass="docs-body">
     <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script></Fragment>
-    <DocsShell currentPath={page.path}>
+    <DocsShell currentPath={page.path} sections={page.sections}>
       <DocsArticle page={page} />
     </DocsShell>
 </BaseLayout>

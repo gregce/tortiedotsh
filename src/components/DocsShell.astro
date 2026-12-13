@@ -1,93 +1,98 @@
 ---
-/**
- * THESIS: Documentation is a durable place to regain orientation, not a marketing page with longer copy.
- * OWN-WORLD: True black canvas, silver system type, one blue action, a searchable left rail, and quiet hairlines.
- * STORY: Start quickly, understand Tortie's model, evaluate its daily workflow, then verify details and releases.
- * FIRST VIEWPORT: One uniform site header above a narrow docs rail and a generous, immediately readable article.
- * FORM: User-pinned cmux docs structure, interpreted through Tortie's graphite design system and product language.
- */
+// Use the same search and section navigation on guides and release notes.
+import Icon from "./Icon.astro";
 import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
 import { docsNavGroups } from "../data/docs";
 
 interface Props {
   currentPath: string;
+  sections: { id: string; title: string }[];
   current?: "docs" | "changelog";
 }
 
-const { currentPath, current = "docs" } = Astro.props;
+const { currentPath, current = "docs", sections } = Astro.props;
 ---
 
-<Nav current={current} sectionLabel="docs" />
+<Nav current={current} />
 
-<main class="docs-shell">
+<main id="main-content" tabindex="-1" class="docs-shell">
   <aside class="docs-sidebar" aria-label="Documentation navigation" data-pagefind-ignore="all">
-    <details class="docs-sidebar-panel" open>
-      <summary>Browse documentation</summary>
-      <div class="docs-sidebar-content">
-        <div class="docs-search-shell">
-          <div class="docs-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
-            <label class="visually-hidden" for="docs-search-input">Search documentation</label>
-            <input
-              id="docs-search-input"
-              type="search"
-              placeholder="Search docs…"
-              autocomplete="off"
-              spellcheck="false"
-              role="combobox"
-              aria-autocomplete="list"
-              aria-controls="docs-search-results"
-              aria-expanded="false"
-            />
-          </div>
-          <div
-            class="docs-search-results"
-            id="docs-search-results"
-            role="listbox"
-            aria-label="Documentation search results"
-            aria-busy="false"
-            hidden
-          >
-            <div class="docs-search-results-frame">
-              <p class="docs-search-results-count" data-search-count></p>
-              <div class="docs-search-results-list" data-search-results-list></div>
-              <p class="docs-search-message" data-search-message hidden></p>
-            </div>
+    <div class="docs-sidebar-panel">
+      <div class="docs-search-shell">
+        <div class="docs-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+          <label class="sr-only" for="docs-search-input">Search documentation</label>
+          <input
+            id="docs-search-input"
+            type="search"
+            placeholder="Search docs…"
+            autocomplete="off"
+            spellcheck="false"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="docs-search-results"
+            aria-expanded="false"
+          />
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <div
+          class="docs-search-results"
+          id="docs-search-results"
+          role="listbox"
+          aria-label="Documentation search results"
+          aria-busy="false"
+          hidden
+        >
+          <div class="docs-search-results-frame">
+            <p class="docs-search-results-count" data-search-count></p>
+            <div class="docs-search-results-list" data-search-results-list></div>
+            <p class="docs-search-message" data-search-message hidden></p>
           </div>
         </div>
-        <p class="visually-hidden" id="docs-search-status" aria-live="polite"></p>
-
-        <nav class="docs-nav" aria-label="Documentation">
-          {docsNavGroups.map((group) => (
-            <section class="docs-nav-group">
-              <h2>{group.title}</h2>
-              <div>
-                {group.items.map((item) => (
-                  <a
-                    class="docs-nav-link"
-                    href={item.href}
-                    aria-current={currentPath === item.href ? "page" : undefined}
-                    data-search-title={item.title}
-                    data-search-description={item.description}
-                    data-search-text={`${item.title} ${item.description} ${item.searchTerms ?? ""}`.toLowerCase()}
-                  >{item.title}</a>
-                ))}
-              </div>
-            </section>
-          ))}
-        </nav>
       </div>
-    </details>
+      <p class="sr-only" id="docs-search-status" aria-live="polite"></p>
+
+      <button type="button" class="docs-browse" aria-expanded="false" aria-controls="docs-links" hidden>
+        <Icon name="menu" /><Icon name="close" /> Browse
+      </button>
+      <nav class="docs-nav" id="docs-links" aria-label="Documentation">
+        {docsNavGroups.map((group) => (
+          <section class="docs-nav-group">
+            <h2>{group.title}</h2>
+            <div>
+              {group.items.map((item) => (
+                <a
+                  class="docs-nav-link"
+                  href={item.href}
+                  aria-current={currentPath === item.href ? "page" : undefined}
+                  data-search-title={item.title}
+                  data-search-description={item.description}
+                  data-search-text={`${item.title} ${item.description} ${item.searchTerms ?? ""}`.toLowerCase()}
+                >{item.title}</a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </nav>
+    </div>
   </aside>
 
   <div class="docs-main" data-pagefind-body><slot /></div>
+  <aside class="docs-toc" aria-label="Section links" data-pagefind-ignore="all">
+    <strong>On this page</strong>
+    <nav aria-label="On this page">
+      {sections.map(section => <a href={`#${section.id}`}>{section.title}</a>)}
+    </nav>
+  </aside>
 </main>
 
 <Footer />
 
-<script is:inline>
+<script is:inline data-astro-rerun>
   (() => {
+    const browse = document.querySelector(".docs-browse");
+    const sidebar = document.querySelector(".docs-sidebar");
     const input = document.getElementById("docs-search-input");
     const status = document.getElementById("docs-search-status");
     const resultsPanel = document.getElementById("docs-search-results");
@@ -247,7 +252,10 @@ const { currentPath, current = "docs" } = Astro.props;
       const active = resultLinks[activeIndex];
       if (active instanceof HTMLElement) {
         input.setAttribute("aria-activedescendant", active.id);
-        active.scrollIntoView({ block: "nearest" });
+        const row = active.getBoundingClientRect();
+        const bounds = resultsPanel.getBoundingClientRect();
+        if (row.bottom > bounds.bottom) resultsPanel.scrollTop += row.bottom - bounds.bottom;
+        if (row.top < bounds.top) resultsPanel.scrollTop += row.top - bounds.top;
       }
     };
 
@@ -359,7 +367,41 @@ const { currentPath, current = "docs" } = Astro.props;
     };
 
     controller.signal.addEventListener("abort", () => window.clearTimeout(debounceTimer), { once: true });
-    input.addEventListener("focus", () => { loadPagefind().catch(() => {}); }, { signal: controller.signal });
+    const { signal } = controller;
+    const sizeResults = () => {
+      const height = window.visualViewport?.height ?? innerHeight;
+      const top = input.getBoundingClientRect().bottom;
+      resultsPanel.style.setProperty("--search-space", Math.max(108, height - top - 18) + "px");
+    };
+    window.visualViewport?.addEventListener("resize", sizeResults, { signal });
+    const closeBrowse = () => browse.setAttribute("aria-expanded", "false");
+    const dismiss = () => {
+      window.clearTimeout(debounceTimer);
+      requestId += 1;
+      setExpanded(false);
+      closeBrowse();
+    };
+    browse.hidden = false;
+    browse.addEventListener("click", () => {
+      const open = browse.getAttribute("aria-expanded") === "true";
+      dismiss();
+      browse.setAttribute("aria-expanded", String(!open));
+    }, { signal });
+    document.addEventListener("click", e => {
+      if (!sidebar.contains(e.target) || e.target.closest("a")) dismiss();
+    }, { signal });
+    document.addEventListener("focusin", e => {
+      if (!sidebar.contains(e.target) && !e.target.matches("main")) dismiss();
+    }, { signal });
+    input.addEventListener("focus", () => {
+      closeBrowse();
+      sizeResults();
+      loadPagefind().catch(() => {});
+      if (input.value.trim().length >= 2) queueSearch();
+    }, { signal });
+    input.addEventListener("click", () => {
+      if (resultsPanel.hidden && input.value.trim().length >= 2) queueSearch();
+    }, { signal });
     input.addEventListener("input", queueSearch, { signal: controller.signal });
     input.addEventListener("keydown", (event) => {
       if (event.isComposing) return;
@@ -393,10 +435,40 @@ const { currentPath, current = "docs" } = Astro.props;
     document.addEventListener("keydown", (event) => {
       const target = event.target;
       const isTyping = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || (target instanceof HTMLElement && target.isContentEditable);
+      if (event.key === "Escape" && browse.getAttribute("aria-expanded") === "true") {
+        closeBrowse();
+        browse.focus();
+      }
       if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !isTyping) {
         event.preventDefault();
         input.focus();
       }
     }, { signal: controller.signal });
+
+    const toc = document.querySelector(".docs-toc nav");
+    const entries = Array.from(toc.querySelectorAll("a"), link => ({
+      link, heading: document.getElementById(link.hash.slice(1)),
+    })).filter(entry => entry.heading);
+    let current;
+    const highlight = () => {
+      if (!toc.clientHeight || !entries.length) return;
+      let next = entries[0].link;
+      for (const { link, heading } of entries) {
+        if (heading.getBoundingClientRect().top > 140) break;
+        next = link;
+      }
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 5) next = entries.at(-1).link;
+      if (current === next) return;
+      current?.removeAttribute("aria-current");
+      current = next;
+      current.setAttribute("aria-current", "location");
+      const pos = current.offsetTop - toc.offsetTop;
+      if (pos < toc.scrollTop || pos + current.offsetHeight > toc.scrollTop + toc.clientHeight) {
+        toc.scrollTop = pos - toc.clientHeight / 2;
+      }
+    };
+    highlight();
+    window.addEventListener("scroll", highlight, { signal, passive: true });
+    window.addEventListener("resize", highlight, { signal });
   })();
 </script>

@@ -1,4 +1,6 @@
 ---
+import Icon from "./Icon.astro";
+
 const features = [
   {
     id: "one-project-window",
@@ -6,7 +8,6 @@ const features = [
     title: "One project window.",
     copy: "Sessions, files, changes, diffs, and search stay scoped to the project in front of you.",
     caption: "The whole project stays one coherent workspace.",
-    art: "03-one-project-window-wide",
     width: 960,
     height: 588,
     alt: "Tortie showing several coding-agent sessions inside one project window.",
@@ -14,6 +15,7 @@ const features = [
       webm: "/demos/one-project-window/one-project-window.webm",
       mp4: "/demos/one-project-window/one-project-window.mp4",
       poster: "/demos/one-project-window/poster.webp",
+      thumbnail: "/marketing/after-hours/one-project-window.webp",
     },
   },
   {
@@ -22,7 +24,6 @@ const features = [
     title: "Intuitive multiplexing.",
     copy: "Close the window. Exit the app. Your sessions keep running in a private tmux server, separate from the app window.",
     caption: "Tortie's app chrome is a view. Not your terminal's owner.",
-    art: "03-one-project-window-wide",
     width: 960,
     height: 588,
     alt: "Tortie switching among several coding-agent sessions from one session rail.",
@@ -30,6 +31,7 @@ const features = [
       webm: "/demos/intuitive-multiplexing/intuitive-multiplexing.webm",
       mp4: "/demos/intuitive-multiplexing/intuitive-multiplexing.mp4",
       poster: "/demos/intuitive-multiplexing/poster.webp",
+      thumbnail: "/marketing/after-hours/intuitive-multiplexing.webp",
     },
   },
   {
@@ -38,7 +40,6 @@ const features = [
     title: "Resume the conversation.",
     copy: "Come back later. Tortie reconnects each agent to its own conversation, not just an empty shell.",
     caption: "Return to the thread exactly where you left it.",
-    art: "05-restore-conversation-square",
     width: 960,
     height: 606,
     alt: "Tortie restoring a coding-agent conversation in its original project session.",
@@ -46,6 +47,7 @@ const features = [
       webm: "/demos/resume-conversation/resume-conversation.webm",
       mp4: "/demos/resume-conversation/resume-conversation.mp4",
       poster: "/demos/resume-conversation/poster.webp",
+      thumbnail: "/marketing/after-hours/resume-conversation.webp",
     },
   },
   {
@@ -54,7 +56,6 @@ const features = [
     title: "Jump to what needs you.",
     copy: "Working agents stay quiet. Press ⌘J to move straight to the session waiting for your input.",
     caption: "A question rises. Everything else keeps moving.",
-    art: "04-what-needs-you-square",
     width: 960,
     height: 584,
     alt: "Tortie raises a notification, then jumps to the coding-agent session waiting for input.",
@@ -62,6 +63,7 @@ const features = [
       webm: "/demos/notifications/notifications.webm",
       mp4: "/demos/notifications/notifications.mp4",
       poster: "/demos/notifications/poster.webp",
+      thumbnail: "/marketing/after-hours/notifications.webp",
     },
   },
   {
@@ -70,7 +72,6 @@ const features = [
     title: "Catch Me Up.",
     copy: "See every session in a project at a glance. Open one to read your asks and the agent's closing answers, then jump straight back to any exchange.",
     caption: "A summary line per session. A clean read of your conversation when you need it.",
-    art: "04-what-needs-you-square",
     width: 960,
     height: 606,
     alt: "Tortie opening a project-wide Catch Me Up overview, then reviewing one coding-agent session exchange by exchange.",
@@ -78,100 +79,160 @@ const features = [
       webm: "/demos/catch-me-up/catch-me-up.webm",
       mp4: "/demos/catch-me-up/catch-me-up.mp4",
       poster: "/demos/catch-me-up/poster.webp",
+      thumbnail: "/marketing/after-hours/catch-me-up.webp",
     },
   },
 ];
 ---
 
-<section class="feature-series" aria-label="Tortie features">
-  {features.map((feature, index) => (
-    <article class:list={["feature-chapter", { "feature-chapter-alt": index % 2 === 1 }]} id={feature.id}>
-      <div class="container feature-layout">
-        <div class="feature-copy"><p class="feature-kicker">{feature.kicker}</p><h2>{feature.title}</h2><p>{feature.copy}</p></div>
-        <figure class="feature-media" data-capture-slot={feature.id}>
-          {feature.video ? (
-            <video
-              data-feature-video
-              muted
-              loop
-              playsinline
-              preload="none"
-              poster={feature.video.poster}
-              width={feature.width}
-              height={feature.height}
-              style={`aspect-ratio: ${feature.width} / ${feature.height};`}
-              aria-label={feature.alt}
-            >
+<section class="feature-series" aria-label="Tortie features" data-features>
+  <div class="container">
+    <div class="reel">
+      {features.map((feature) => (
+        <article id={feature.id} aria-labelledby={`${feature.id}-title`}>
+          <div class="feature-copy">
+            <p class="feature-kicker">{feature.kicker}</p>
+            <h2 id={`${feature.id}-title`}>{feature.title}</h2>
+            <p>{feature.copy}</p>
+          </div>
+          <figure data-capture-slot={feature.id}>
+            <video data-feature-video controls muted loop playsinline preload="none" poster={feature.video.thumbnail} data-poster={feature.video.poster}
+              width={feature.width} height={feature.height} aria-label={feature.alt}>
               <source src={feature.video.webm} type="video/webm" />
               <source src={feature.video.mp4} type="video/mp4" />
+              <a href={feature.video.mp4}>Watch the recording</a>
             </video>
-          ) : (
-            <picture>
-              <source srcset={`/illustrations/pixel-tortie/${feature.art}.avif`} type="image/avif" />
-              <img src={`/illustrations/pixel-tortie/${feature.art}.webp`} alt={feature.alt} width={feature.width} height={feature.height} loading="lazy" decoding="async" />
-            </picture>
-          )}
-          <figcaption>{feature.caption}</figcaption>
-        </figure>
+            <figcaption>
+              <span>{feature.caption}</span>
+              <div class="video-tools">
+                <button type="button" class="tool" data-play aria-label="Play recording"><Icon name="play" size={15} /><Icon name="pause" size={15} /></button>
+                <button type="button" class="tool" data-expand aria-label="Enlarge recording" aria-haspopup="dialog"><Icon name="expand" /></button>
+              </div>
+            </figcaption>
+          </figure>
+        </article>
+      ))}
+      <div class="transport">
+        <button type="button" class="tool" data-prev aria-label="Previous feature"><Icon name="previous" /></button>
+        <span class="counter"><span data-index>01</span> / {String(features.length).padStart(2, "0")}</span>
+        <button type="button" class="tool" data-next aria-label="Next feature"><Icon name="next" /></button>
+        <span class="sr-only" role="status" data-announcement></span>
       </div>
-    </article>
-  ))}
+    </div>
+    <div class="filmstrip" role="group" aria-label="Choose a feature">
+      {features.map((feature, index) => (
+        <button type="button" aria-pressed={index === 0 ? "true" : "false"} aria-controls={feature.id}>
+          <span class="thumb">
+            <img alt="" loading="lazy" decoding="async" width={feature.width} height={feature.height} src={feature.video.thumbnail} />
+            <Icon name="play" size={14} />
+          </span>
+          {feature.title.slice(0, -1)}
+        </button>
+      ))}
+    </div>
+  </div>
+  <dialog aria-labelledby="film-title">
+    <div class="dialog-bar">
+      <span id="film-title"></span>
+      <button type="button" class="tool" aria-label="Close recording" autofocus><Icon name="close" /></button>
+    </div>
+    <video muted playsinline controls loop></video>
+  </dialog>
 </section>
 
-<script is:inline>
-  (function () {
-    function initFeatureVideos() {
-      document.querySelectorAll("[data-feature-video]").forEach(function (video) {
-        if (video.dataset.playbackReady === "true") return;
-        video.dataset.playbackReady = "true";
-
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        var observer;
-        function play() {
-          video.preload = "auto";
-          video.play().catch(function () {});
-        }
-
-        if ("IntersectionObserver" in window) {
-          observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) play();
-              else video.pause();
-            });
-          }, { rootMargin: "400px 0px" });
-          observer.observe(video);
-        } else {
-          play();
-        }
-
-        document.addEventListener("astro:before-swap", function () {
-          if (observer) observer.disconnect();
-          video.pause();
-        }, { once: true });
-      });
-    }
-
-    initFeatureVideos();
-    document.addEventListener("astro:page-load", initFeatureVideos);
-  })();
+<script>
+  import "../scripts/filmstrip";
 </script>
 
 <style>
-  .feature-chapter { padding: clamp(36px, 4vw, 56px) 0; }
-  .feature-chapter-alt { background: var(--bg-sidebar); }
-  .feature-layout { display: grid; grid-template-columns: minmax(200px, .55fr) minmax(0, 1.45fr); align-items: center; gap: clamp(40px, 7vw, 96px); }
-  .feature-chapter-alt .feature-layout { grid-template-columns: minmax(0, 1.45fr) minmax(200px, .55fr); }
-  .feature-chapter-alt .feature-copy { grid-column: 2; grid-row: 1; }
-  .feature-chapter-alt .feature-media { grid-column: 1; grid-row: 1; }
-  .feature-copy { max-width: 290px; }
-  .feature-kicker { margin: 0 0 var(--space-7); color: var(--accent-text); font-size: 12px; }
-  .feature-copy h2 { margin: 0; font-size: clamp(28px, 3vw, 42px); font-weight: var(--weight-semibold); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
-  .feature-copy > p:last-child { margin: var(--space-6) 0 0; color: var(--text-secondary); line-height: 1.6; }
-  .feature-media { margin: 0; }
-  .feature-media picture, .feature-media video { display: block; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--r-lg); background: var(--bg-marketing); }
-  .feature-media img { display: block; width: 100%; height: clamp(210px, 24vw, 300px); object-fit: cover; object-position: center; }
-  .feature-media video { width: 100%; height: auto; object-fit: contain; }
-  .feature-media figcaption { margin-top: var(--space-5); color: var(--text-muted); font-size: 12px; text-align: right; }
-  @media (max-width: 780px) { .feature-layout, .feature-chapter-alt .feature-layout { grid-template-columns: 1fr; } .feature-chapter-alt .feature-copy, .feature-chapter-alt .feature-media { grid-column: auto; grid-row: auto; } .feature-copy { max-width: 34ch; } .feature-media img { height: clamp(190px, 56vw, 260px); } }
+  .feature-series { padding-block: clamp(68px, 8.5vw, 125px) clamp(88px, 10vw, 150px); border-top: 1px solid var(--border); }
+  .reel, article { display: grid; grid-template-columns: 30% minmax(0, 1fr); gap: 0 7%; align-items: center; }
+  .reel { grid-template-rows: 1fr auto; }
+  article { grid-column: 1/-1; }
+  article + article { margin-top: 70px; }
+  .transport, .video-tools, .filmstrip { display: none; }
+  [data-enhanced] article { display: contents; }
+  [data-enhanced] article:not([data-active]) { visibility: hidden; }
+  [data-enhanced] .feature-copy { grid-area: 1/1; align-self: end; }
+  [data-enhanced] figure { grid-area: 1/2/3; }
+  [data-enhanced] .reel { grid-template-rows: auto auto; }
+  .feature-kicker { margin-bottom: 17px; color: var(--accent); font-size: 15px; font-weight: 650; }
+  h2 { font-size: clamp(37px, 4.25vw, 61px); font-weight: 460; line-height: 1.02; }
+  h2 + p { margin-top: 20px; max-width: 42ch; font-size: clamp(16px, 1.18vw, 18px); }
+  [data-enhanced] .transport {
+    grid-area: 2/1;
+    align-self: start;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 34px;
+    padding-bottom: 5%;
+  }
+  .transport .tool { border: 1px solid var(--border-strong); border-radius: 50%; }
+  .counter { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  figure { min-width: 0; }
+  figure video { width: 100%; border-radius: 11px; box-shadow: 0 0 0 1px var(--border), 0 20px 46px #0003; }
+  [data-enhanced] figure video { cursor: zoom-in; touch-action: pan-y pinch-zoom; }
+  figcaption {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 22px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+  figcaption > span { margin-top: 8px; }
+  [data-enhanced] .video-tools { display: flex; gap: 5px; color: var(--text-secondary); }
+  .video-tools .tool { border: 1px solid var(--border); }
+  [data-play]:not([data-playing]) :global(.icon-pause), [data-playing] :global(.icon-play) { display: none; }
+  [data-enhanced] .filmstrip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+  .filmstrip button {
+    display: grid;
+    text-align: left;
+    gap: 12px;
+    align-content: start;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  .thumb { position: relative; overflow: hidden; border-radius: 6px; opacity: .58; transition: opacity .25s; }
+  .thumb img { aspect-ratio: 2.6; object-fit: cover; width: 100%; }
+  .thumb :global(.icon) { position: absolute; bottom: 9px; left: 9px; border-radius: 50%; background: #140e21d9; box-sizing: content-box; padding: 7px; }
+  .filmstrip button:is([aria-pressed="true"],:hover) { color: var(--text-primary); }
+  .filmstrip button[aria-pressed="true"] .thumb { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .filmstrip button:is([aria-pressed="true"],:hover) .thumb { opacity: 1; }
+  dialog { width: min(1280px, 96vw); }
+  dialog video { width: 100%; max-height: calc(94dvh - 64px); background: black; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-active] > * { animation: select .32s var(--ease-out); }
+    @keyframes select { from { opacity: .35; transform: translateX(6px); } }
+  }
+  @media (max-width: 1100px) {
+    .reel, article { column-gap: 5%; grid-template-columns: 33% minmax(0,1fr); }
+    h2 { font-size: 36px; }
+    .feature-kicker { font-size: 14px; }
+    [data-enhanced] .filmstrip { gap: 16px; margin-top: 40px; }
+  }
+  @media (max-width: 860px) {
+    .feature-series { padding-block: 52px 68px; }
+    .reel, article { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    [data-enhanced] figure { grid-area: 3/1; }
+    [data-enhanced] .transport { margin-top: 0; padding-bottom: 4px; }
+    .feature-kicker { margin-bottom: 11px; }
+    h2 { font-size: clamp(36px, 10.4vw, 48px); }
+    h2 + p { max-width: 58ch; margin-top: 13px; line-height: 1.5; }
+    [data-enhanced] .filmstrip {
+      display: flex;
+      overflow: auto;
+      scroll-snap-type: x proximity;
+      padding: 7px var(--gutter) 14px 7px;
+      margin: 22px calc(-1 * var(--gutter)) 0 -7px;
+    }
+    .filmstrip button { width: clamp(137px, 26vw, 165px); flex: none; scroll-snap-align: center; gap: 9px; font-size: 13px; }
+    figcaption { gap: 10px; font-size: 12px; }
+    figcaption > span { margin-top: 4px; }
+  }
 </style>

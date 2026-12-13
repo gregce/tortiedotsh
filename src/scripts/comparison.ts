@@ -1,3 +1,5 @@
+import { enableClaims } from "./comparison-claims";
+
 const comparisonControllers = new WeakMap<HTMLElement, AbortController>();
 let activeComparisonController: AbortController | undefined;
 
@@ -28,6 +30,17 @@ function initializeComparison(root: HTMLElement) {
   const productChecks = Array.from(
     root.querySelectorAll<HTMLInputElement>("[data-product-check]"),
   );
+
+  const dialog = root.querySelector<HTMLDialogElement>("[data-claim]");
+  const resetClaims = table && dialog ? enableClaims(table, dialog, controller.signal) : undefined;
+  const categories = root.querySelector<HTMLElement>(".category-nav")!;
+  const active = categories.querySelector<HTMLElement>("[aria-current]")!;
+  const centerCategory = () => {
+    const offset = active.getBoundingClientRect().left - categories.getBoundingClientRect().left;
+    categories.scrollLeft += offset - (categories.clientWidth - active.clientWidth) / 2;
+  };
+  centerCategory();
+  window.addEventListener("resize", centerCategory, { signal: controller.signal });
 
   let wheelAxis: "x" | "y" | null = null;
   let lastWheelAt = 0;
@@ -161,7 +174,7 @@ function initializeComparison(root: HTMLElement) {
       params.set("products", appliedProducts.join(","));
     }
     const query = params.toString();
-    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+    window.history.replaceState(history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
   }
 
   function applyFilters() {
@@ -245,6 +258,7 @@ function initializeComparison(root: HTMLElement) {
           ? `${appliedProducts.length} products`
           : "Focus products";
     }
+    resetClaims?.();
     updateQuery();
   }
 
@@ -289,6 +303,8 @@ function initializeComparison(root: HTMLElement) {
       appliedProducts = checked;
       if (picker) picker.open = false;
       applyFilters();
+      setRailOpen(false, true);
+      matrixScroll?.scrollTo(0, 0);
     }
   });
   pickerClear?.addEventListener("click", () => {
@@ -297,13 +313,33 @@ function initializeComparison(root: HTMLElement) {
     syncPickerState();
     if (picker) picker.open = false;
     applyFilters();
+    pickerSummary?.focus({ preventScroll: true });
   });
+
+  const fitToolbar = () => {
+    if (!rail || !railToggle || !rail.classList.contains("is-open")) return;
+    const height = window.visualViewport?.height ?? innerHeight;
+    const room = height - railToggle.getBoundingClientRect().bottom - 18;
+    rail.style.setProperty("--room", Math.max(130, Math.floor(room)) + "px");
+    rail.style.setProperty("--viewport", height + "px");
+    rail.classList.toggle("compact", room < 290);
+  };
+  window.addEventListener("resize", fitToolbar, { signal: controller.signal });
+  window.visualViewport?.addEventListener("resize", fitToolbar, { signal: controller.signal });
+  picker?.addEventListener("toggle", () => {
+    if (!picker.open) return;
+    fitToolbar();
+    rail?.querySelector(".matrix-toolbar")?.scrollTo(0, 0);
+  });
+  rail?.querySelector(".filter-dismiss")?.addEventListener("click", () => setRailOpen(false, true));
 
   function setRailOpen(isOpen: boolean, returnFocus = false) {
     rail?.classList.toggle("is-open", isOpen);
     railToggle?.setAttribute("aria-expanded", String(isOpen));
     railToggle?.setAttribute("aria-label", isOpen ? "Close filters" : "Open filters");
-    if (returnFocus) railToggle?.focus();
+    if (isOpen) fitToolbar();
+    else if (picker) picker.open = false;
+    if (returnFocus) railToggle?.focus({ preventScroll: true });
   }
 
   railToggle?.addEventListener("click", () => {
@@ -316,10 +352,20 @@ function initializeComparison(root: HTMLElement) {
     }
   }, { signal: controller.signal });
 
+  document.addEventListener("focusin", event => {
+    // A tap on a checkbox label can briefly focus main before the input.
+    if (event.target === root) return;
+    if (rail?.classList.contains("is-open") && !rail.contains(event.target as Node)) setRailOpen(false);
+  }, { signal: controller.signal });
+
   rail?.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && rail.classList.contains("is-open")) {
       event.preventDefault();
-      setRailOpen(false, true);
+      event.stopPropagation();
+      if (picker?.open) {
+        picker.open = false;
+        pickerSummary?.focus();
+      } else setRailOpen(false, true);
     }
   });
 
@@ -349,6 +395,7 @@ function initializeComparison(root: HTMLElement) {
     fullscreenToggle?.setAttribute("aria-pressed", String(isFullscreen));
     fullscreenToggle?.setAttribute("aria-label", isFullscreen ? "Exit full screen" : "Enter full screen");
     document.body.classList.toggle("matrix-fullscreen-fallback", fallbackFullscreen);
+    fitToolbar();
   }
 
   async function toggleFullscreen() {
@@ -374,6 +421,7 @@ function initializeComparison(root: HTMLElement) {
   fullscreenToggle?.addEventListener("click", toggleFullscreen);
   document.addEventListener("fullscreenchange", syncFullscreenState, { signal: controller.signal });
   document.addEventListener("keydown", (event) => {
+    if (dialog?.open) return;
     if (event.key === "Escape" && fallbackFullscreen) {
       fallbackFullscreen = false;
       syncFullscreenState();
@@ -427,7 +475,7 @@ function initializeComparison(root: HTMLElement) {
       );
       workspace.removeAttribute("aria-busy");
       document.title = nextDocument.title;
-      window.history.replaceState(null, "", `${targetUrl.pathname}${targetUrl.search}`);
+      window.history.replaceState(history.state, "", `${targetUrl.pathname}${targetUrl.search}`);
       initializeComparison(root);
     } catch (error) {
       workspace.removeAttribute("aria-busy");
@@ -456,8 +504,8 @@ function initializeComparison(root: HTMLElement) {
 
 function initializeCurrentComparison() {
   const root = document.querySelector<HTMLElement>("[data-comparison-root]");
-  if (root) initializeComparison(root);
-  else activeComparisonController?.abort();
+  if (!root) activeComparisonController?.abort();
+  else if (!comparisonControllers.has(root)) initializeComparison(root);
 }
 
 document.addEventListener("astro:page-load", initializeCurrentComparison);

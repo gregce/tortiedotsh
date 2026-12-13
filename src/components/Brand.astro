@@ -1,0 +1,28 @@
+---
+interface Props { section?: "compare" | "docs" | "changelog"; small?: boolean }
+const { section, small = false } = Astro.props;
+const mark = section && {
+  compare: "11-compare-icon-square",
+  docs: "12-docs-icon-square",
+  changelog: "13-changelog-icon-square",
+}[section];
+---
+<a class:list={["lockup", { small }]} href="/" aria-label="Tortie.sh, home">
+  {mark ? (
+    <picture class="nav-mark nav-section-mark pixel-mark">
+      <source srcset={`/illustrations/pixel-tortie/${mark}.avif`} type="image/avif" />
+      <img src={`/illustrations/pixel-tortie/${mark}.webp`} alt="" width="384" height="384" />
+    </picture>
+  ) : (
+    <img class="nav-mark nav-default-mark" src="/brand/tortie-mark-560.webp" alt="" width="34" height="34" />
+  )}
+  <span class="wordmark" aria-hidden="true"><span class="wm-name">TORTIE</span><span class="wm-suffix">.sh</span></span>
+</a>
+<style>
+  .nav-mark { width: 34px; height: 34px; object-fit: contain; }
+  .nav-default-mark { filter: drop-shadow(0 1px 1px #69b3ff77); }
+  .nav-section-mark { width: 40px; height: 40px; }
+  .small .nav-mark { width: 28px; height: 28px; }
+  .small .wordmark { font-size: 15px; }
+  @media (max-width: 700px) { .nav-mark { width: 30px; height: 30px; } }
+</style>

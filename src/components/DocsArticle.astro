@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import type { DocPage } from "../data/docs";
 import { docsNavItems } from "../data/docs";
 
@@ -20,29 +21,33 @@ const next = pageIndex >= 0 && pageIndex < docsNavItems.length - 1 ? docsNavItem
     </div>
     <p class="docs-lead">{page.lead}</p>
     {page.hero && (
-      <picture class="docs-hero-media" data-pagefind-ignore>
-        <source
-          srcset={`/docs/media/${page.hero.asset}-800.avif 800w, /docs/media/${page.hero.asset}-1600.avif 1600w`}
-          sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), 828px"
-          type="image/avif"
-        />
-        <source
-          srcset={`/docs/media/${page.hero.asset}-800.webp 800w, /docs/media/${page.hero.asset}-1600.webp 1600w`}
-          sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), 828px"
-          type="image/webp"
-        />
-        <img
-          src={`/docs/media/${page.hero.asset}-800.webp`}
-          srcset={`/docs/media/${page.hero.asset}-800.webp 800w, /docs/media/${page.hero.asset}-1600.webp 1600w`}
-          sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), 828px"
-          alt={page.hero.alt}
-          width={page.hero.width}
-          height={page.hero.height}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </picture>
+      <a class="docs-hero-media" href={`/docs/media/${page.hero.asset}-1600.webp`} data-astro-reload
+        aria-label={`Enlarge screenshot. ${page.hero.alt}`} aria-haspopup="dialog" data-pagefind-ignore>
+        <picture>
+          <source
+            srcset={`/docs/media/${page.hero.asset}-800.avif 800w, /docs/media/${page.hero.asset}-1600.avif 1600w`}
+            sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), 828px"
+            type="image/avif"
+          />
+          <source
+            srcset={`/docs/media/${page.hero.asset}-800.webp 800w, /docs/media/${page.hero.asset}-1600.webp 1600w`}
+            sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), 828px"
+            type="image/webp"
+          />
+          <img
+            src={`/docs/media/${page.hero.asset}-800.webp`}
+            srcset={`/docs/media/${page.hero.asset}-800.webp 800w, /docs/media/${page.hero.asset}-1600.webp 1600w`}
+            sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), 828px"
+            alt={page.hero.alt}
+            width={page.hero.width}
+            height={page.hero.height}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <Icon name="expand" />
+      </a>
     )}
   </header>
 
@@ -58,7 +63,16 @@ const next = pageIndex >= 0 && pageIndex < docsNavItems.length - 1 ? docsNavItem
           block.type === "paragraph" ? <p set:html={block.html} />
           : block.type === "list" ? <ul>{block.items.map((item) => <li set:html={item} />)}</ul>
           : block.type === "steps" ? <ol class="docs-steps">{block.items.map((item) => <li><strong>{item.title}</strong> <span set:html={item.html} /></li>)}</ol>
-          : block.type === "code" ? <div class="docs-code">{block.label && <p class="docs-code-label">{block.label}</p>}<pre><code>{block.code}</code></pre></div>
+          : block.type === "code" ? (
+            <div class="docs-code">
+              {block.label && <p class="docs-code-label">{block.label}</p>}
+              <pre><code>{block.code}</code></pre>
+              <button type="button" class="tool" aria-label="Copy command" data-copy hidden>
+                <Icon name="copy" /><Icon name="check" />
+              </button>
+              <span class="sr-only" role="status"></span>
+            </div>
+          )
           : block.type === "note" ? <aside class="docs-note">{block.title && <p class="docs-note-title">{block.title}</p>}<p set:html={block.html} /></aside>
           : block.type === "table" ? <div class="docs-table-wrap"><table class="docs-table"><thead><tr>{block.headers.map((header) => <th scope="col">{header}</th>)}</tr></thead><tbody>{block.rows.map((row) => <tr>{row.map((cell) => <td set:html={cell} />)}</tr>)}</tbody></table></div>
           : null
@@ -86,3 +100,63 @@ const next = pageIndex >= 0 && pageIndex < docsNavItems.length - 1 ? docsNavItem
     {next && <a href={next.href}><span>Next</span><strong>{next.title} →</strong></a>}
   </nav>
 </article>
+
+{page.hero && (
+  <dialog class="docs-viewer" aria-label={`${page.title} screenshot`} data-pagefind-ignore>
+    <div class="dialog-bar">
+      <span>{page.title}</span>
+      <button type="button" class="tool" aria-label="Close screenshot" autofocus><Icon name="close" /></button>
+    </div>
+    <div class="image-pane">
+      <button type="button" aria-label="Zoom to actual size" aria-pressed="false">
+        <img width={page.hero.width} height={page.hero.height} alt={page.hero.alt} src={`/docs/media/${page.hero.asset}-1600.webp`} loading="lazy" />
+      </button>
+    </div>
+  </dialog>
+)}
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    for (const copy of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+      if (!navigator.clipboard) continue;
+      const text = copy.parentElement!.querySelector("code")!.textContent;
+      const status = copy.nextElementSibling!;
+      copy.hidden = false;
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          copy.dataset.copied = "";
+          status.textContent = "Copied";
+        } catch {
+          status.textContent = "Could not copy. Select the text to copy it manually.";
+        }
+        setTimeout(() => { delete copy.dataset.copied; status.textContent = ""; }, 2000);
+      });
+    }
+    const viewer = document.querySelector<HTMLDialogElement>(".docs-viewer");
+    const media = document.querySelector<HTMLAnchorElement>(".docs-hero-media");
+    if (!viewer || !media) return;
+    const pane = viewer.querySelector<HTMLElement>(".image-pane")!;
+    const zoom = pane.querySelector("button")!;
+    const setZoom = (active: boolean) => {
+      zoom.setAttribute("aria-pressed", String(active));
+      zoom.setAttribute("aria-label", active ? "Fit screenshot in window" : "Zoom to actual size");
+    };
+    media.addEventListener("click", e => {
+      if (e.metaKey || e.shiftKey || e.ctrlKey || e.altKey || !viewer.showModal) return;
+      e.preventDefault();
+      setZoom(false);
+      viewer.showModal();
+    });
+    viewer.querySelector(".dialog-bar button")!.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+    zoom.addEventListener("click", e => {
+      const bounds = zoom.getBoundingClientRect();
+      const x = e.detail ? (e.clientX - bounds.left) / bounds.width : .5;
+      const y = e.detail ? (e.clientY - bounds.top) / bounds.height : .5;
+      const active = zoom.getAttribute("aria-pressed") !== "true";
+      setZoom(active);
+      if (active) pane.scrollTo(x * zoom.offsetWidth - pane.clientWidth / 2, y * zoom.offsetHeight - pane.clientHeight / 2);
+    });
+  });
+</script>

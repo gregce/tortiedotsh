@@ -1,11 +1,6 @@
 ---
-/**
- * THESIS: Evidence is the interface. Refuse the universal scorecard and compare like with like.
- * OWN-WORLD: Cool graphite fields, 1px hairlines, system type, tight radii, and one blue action accent.
- * STORY: Choose a category, scan the frozen matrix, narrow products, then follow the source behind a claim.
- * FIRST VIEWPORT: Compact Tortie bar, route-backed categories, a narrow utility rail, and the evidence matrix itself.
- * FORM: The fifth grounded structure, an evidence ledger staged as a native two-axis table. Seed dea4d13a.
- */
+// A two-axis table keeps the criterion and product visible while comparing evidence.
+import Icon from "./Icon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/comparison.css";
 import Nav from "./Nav.astro";
@@ -411,11 +406,10 @@ const basisLabel = (source: EvidenceSource): string => {
 
 <BaseLayout title={currentCategory.label + " comparison · Tortie"} description={description} canonicalPath={currentCategory.route}>
     <Fragment slot="head">
-      <script is:inline>document.documentElement.classList.add("js");</script>
       <script type="application/ld+json" set:html={JSON.stringify(comparisonStructuredData)}></script>
     </Fragment>
-    <Nav current="compare" sectionLabel="compare" />
-    <main class="compare-page" data-comparison-root>
+    <Nav current="compare" />
+    <main id="main-content" tabindex="-1" class="compare-page" data-comparison-root>
       <div class="category-shell">
         <div class="comparison-width">
           <nav class="category-nav" aria-label="Comparison categories">
@@ -462,6 +456,10 @@ const basisLabel = (source: EvidenceSource): string => {
                 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"></path></svg>
               </a>
             </nav>
+            <picture class="matrix-symbol">
+              <source srcset="/illustrations/pixel-tortie/11-compare-icon-square.avif" type="image/avif" />
+              <img class="pixel-mark" src="/illustrations/pixel-tortie/11-compare-icon-square.webp" alt="" width="48" height="48" />
+            </picture>
             <h1 id="matrix-title">{currentCategory.label}</h1>
             <p>{currentCategory.description}</p>
           </div>
@@ -480,8 +478,10 @@ const basisLabel = (source: EvidenceSource): string => {
                 <path d="M2 4h12M2 8h12M2 12h12"></path>
                 <path d="M5 2.5v3M11 6.5v3M7 10.5v3"></path>
               </svg>
+              <span class="filter-title">Filters</span>
             </button>
             <div class="matrix-toolbar" id="comparison-view-controls" data-filter-controls>
+              <button type="button" class="filter-dismiss">Done <Icon name="close" /></button>
               <div class="control control-search">
                 <label for="comparison-search">Find</label>
                 <input
@@ -545,7 +545,7 @@ const basisLabel = (source: EvidenceSource): string => {
                 </select>
               </div>
               <button class="toolbar-button rail-reset" type="button" data-reset-view>Reset view</button>
-              <div class="rail-key" aria-label="Comparison key">
+              <div class="rail-key" role="group" aria-label="Comparison key">
                 <span><i data-key="known"></i> Documented</span>
                 <span><i data-key="limited"></i> Limited</span>
                 <span><i data-key="unknown"></i> Unknown</span>
@@ -737,6 +737,20 @@ const basisLabel = (source: EvidenceSource): string => {
             </div>
           </div>
         </div>
+        <dialog class="claim" aria-labelledby="claim-title" data-claim>
+          <div class="dialog-bar">
+            <span id="claim-title"></span>
+            <button type="button" class="tool" aria-label="Close details" autofocus><Icon name="close" /></button>
+          </div>
+          <div class="claim-detail">
+            <h2></h2>
+            <p data-note></p>
+            <div class="citation">
+              <p></p>
+              <a target="_blank" rel="noopener noreferrer"><span></span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </dialog>
       </section>
     </main>
     <script src="../scripts/comparison.ts"></script>

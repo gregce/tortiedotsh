@@ -20,7 +20,7 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   bodyClass,
-  themeColor = "#131417",
+  themeColor = "#140e21",
   socialImage = "/og/tortie-og.png",
   socialImageAlt = "Tortie keeps coding-agent sessions across projects together in one durable window.",
   noIndex = false,
@@ -34,6 +34,8 @@ const socialImageUrl = new URL(socialImage, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-latin-wght-normal.woff2" crossorigin="anonymous" />
+    {bodyClass !== "demo-page" && <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin-wght-normal.woff2" crossorigin="anonymous" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta
@@ -69,7 +71,7 @@ const socialImageUrl = new URL(socialImage, Astro.site);
     <slot name="head" />
     <SiteRouter />
   </head>
-  <body class={bodyClass}>
+  <body class={bodyClass} id="page-start">
     <slot />
     <Analytics />
   </body>

@@ -1,10 +1,10 @@
 ---
 /**
- * THESIS: The work lives beyond the window; refuse the generic centered hero with a screenshot card beneath it.
- * OWN-WORLD: A matte graphite studio, one real product window, 1px hairlines, blue action, and amber only for attention.
- * STORY: Learn that closing Tortie is safe, see four concrete proofs, choose a deeper destination, then download.
- * FIRST VIEWPORT: Compact navigation, a short left-aligned promise, one macOS action, and a broad product-film stage.
- * FORM: The user-selected Disposable Window concept, mock 04; wide film staging from seed a5903903.
+ * THESIS  The window shows one moment in a longer-running session.
+ * OWN WORLD  After Hours, a plum skyline with a peach sunset and the blue-seamed cat.
+ * STORY  Try the real renderer, inspect recordings, check workflow fit, and download.
+ * FIRST VIEWPORT  Center the promise above the live demo, framed by the sun and the cat.
+ * FORM  The selected fourth concept, a rooftop scene followed by a five-feature filmstrip.
  */
 import { TORTIE_IPHONE_URL, TORTIE_MACOS_DOWNLOAD_URL, TORTIE_REPOSITORY_URL } from "../data/site-links";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -70,30 +70,19 @@ const organizationData = {
 };
 ---
 
-<BaseLayout title="Tortie | One window for every coding agent" description={description} canonicalPath="/">
+<BaseLayout title="Tortie | One window for every coding agent" description={description} canonicalPath="/" bodyClass="home">
     <Fragment slot="head">
       <script type="application/ld+json" set:html={JSON.stringify(softwareApplication)}></script>
       <script type="application/ld+json" set:html={JSON.stringify(iphoneApplication)}></script>
       <script type="application/ld+json" set:html={JSON.stringify(organizationData)}></script>
     </Fragment>
     <Nav overlay />
-    <main>
+    <main id="main-content" tabindex="-1">
       <Hero />
-      <div class="home-after-fold">
-        <Pillars />
-        <FitCheck />
-        <Destinations />
-        <Download />
-      </div>
+      <Pillars />
+      <FitCheck />
+      <Destinations />
+      <Download />
     </main>
-    <div class="home-footer"><Footer /></div>
+    <Footer />
 </BaseLayout>
-
-<style>
-  .home-after-fold,
-  .home-footer {
-    --bg-canvas: var(--bg-marketing);
-    --bg-sidebar: var(--bg-marketing);
-    background: var(--bg-marketing);
-  }
-</style>

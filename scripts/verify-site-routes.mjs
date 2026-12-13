@@ -80,7 +80,7 @@ for (const { file, html } of sitePages) {
 }
 
 const readPage = (path) => readFile(new URL(path, dist), "utf8");
-const [canonical, compareIndex, legacy, home, demoPage, docsHome, whatTortieIs, changelogPage, heroSource, comparisonScript, comparisonCss] = await Promise.all([
+const [canonical, compareIndex, legacy, home, demoPage, docsHome, whatTortieIs, changelogPage, demoScript, comparisonScript, comparisonCss] = await Promise.all([
   readPage("compare/agent-multiplexers/index.html"),
   readPage("compare/index.html"),
   readPage("compare/agent-ides/index.html"),
@@ -89,7 +89,7 @@ const [canonical, compareIndex, legacy, home, demoPage, docsHome, whatTortieIs, 
   readPage("docs/index.html"),
   readPage("docs/what-tortie-is/index.html"),
   readPage("docs/changelog/index.html"),
-  readFile(new URL("../src/components/Hero.astro", import.meta.url), "utf8"),
+  readFile(new URL("../src/scripts/live-demo.ts", import.meta.url), "utf8"),
   readFile(new URL("../src/scripts/comparison.ts", import.meta.url), "utf8"),
   readFile(new URL("../src/styles/comparison.css", import.meta.url), "utf8"),
 ]);
@@ -108,12 +108,18 @@ assert.match(
   "The homepage metadata is missing the concise product position.",
 );
 assert.match(home, /"@type":"SoftwareApplication"/, "The homepage is missing SoftwareApplication structured data.");
-for (const art of [
-  "09-open-source-grove-wide",
+for (const name of [
+  "rooftop-720.avif", "rooftop-960.avif", "rooftop-1774.avif", "rooftop.webp", "rooftop-960.webp",
+  "midnight.webp", "midnight-960.webp", "rooftops.png", "one-project-window.webp", "intuitive-multiplexing.webp",
+  "resume-conversation.webp", "notifications.webp", "catch-me-up.webp",
 ]) {
-  assert.ok(home.includes(`/illustrations/pixel-tortie/${art}.avif`), `The homepage is missing ${art}.avif.`);
-  assert.ok(home.includes(`/illustrations/pixel-tortie/${art}.webp`), `The homepage is missing ${art}.webp.`);
+  const path = `marketing/after-hours/${name}`;
+  assert.ok(home.includes("/" + path), `The homepage is missing ${name}.`);
+  const asset = await stat(new URL(path, dist));
+  assert.ok(asset.size > 0 && asset.size < 500 * 1024, `Unexpected file size for ${name}.`);
 }
+assert.match(home, /data-motion-toggle/, "The skyline needs a motion control.");
+assert.equal((home.match(/data-feature-video/g) ?? []).length, 5, "All feature recordings must be available.");
 for (const demoAsset of [
   "/demos/one-project-window/poster.webp",
   "/demos/one-project-window/one-project-window.webm",
@@ -160,7 +166,9 @@ for (const [route, html, expectedMark, unexpectedMarks] of routeMarks) {
   }
 }
 assert.match(home, /class="nav-mark nav-default-mark"/, "The homepage no longer uses the standard Tortie mark.");
-assert.doesNotMatch(home, /(?:11-compare|12-docs|13-changelog)-icon-square/, "Route-specific marks are still displayed in the homepage destination cards.");
+for (const [route, , mark] of routeMarks) {
+  assert.ok(home.slice(destinationsPosition).includes(`/illustrations/pixel-tortie/${mark}.avif`), `The ${route} link needs its pixel mark.`);
+}
 assert.ok(whatTortieIs.includes("/illustrations/pixel-tortie/10-mascot-accent-square.avif"), "Behind the name is missing its Pixel Tortie illustration.");
 assert.match(changelogPage, /class="release-contributors"/, "The changelog is missing its contributor section.");
 assert.match(changelogPage, /href="https:\/\/github\.com\/jakehildreth"/, "The changelog does not link its named contributor to GitHub.");
@@ -174,23 +182,21 @@ assert.match(
 );
 assert.match(home, /macOS 15\.7\.9 or later · Apple silicon/);
 assert.match(home, /tortie-hero-1280\.avif 1280w, \/marketing\/tortie-hero-1920\.avif 1920w/);
-assert.match(
-  heroSource,
-  /classList\.toggle\("is-live", frameReady && theaterOpen\)/,
-  "The hero demo can remain live after its theater closes.",
-);
-assert.match(
-  heroSource,
-  /theaterOpen = false;\s+maybeReveal\(\);/,
-  "Closing the hero demo does not restore the static poster.",
-);
-for (const control of ["demo-close", "demo-minimize", "demo-maximize"]) {
+assert.match(home, /<a [^>]*href="\/demo\/"[^>]*data-demo-launch/, "The static screenshot needs a working demo link.");
+assert.match(home, /<dialog [^>]*data-demo-dialog/, "The demo must open separately from the poster.");
+assert.doesNotMatch(home, /<iframe[^>]+src="\/demos\/app\//, "Loading the homepage should not boot the demo.");
+assert.match(demoPage, /<iframe[^>]+src="\/demos\/app\/index.html"/, "Standalone demo missing.");
+assert.doesNotMatch(home + demoPage, /demo-minimize|Hide the window|Show the window|Minimize demo/i, "The demo must not have a minimization toggle.");
+for (const control of ["demo-close", "demo-maximize"]) {
   assert.ok(home.includes(`id="${control}"`), `The hero demo is missing its ${control} window control.`);
 }
-assert.match(heroSource, /sendDirective\("new-session"\)/, "The hero demo does not route its new-session shortcut into Tortie.");
-assert.match(heroSource, /keyboard\?\.lock\?\.\(\["KeyT"\]\)/, "The full-screen hero demo does not request Command T keyboard lock.");
-assert.match(heroSource, /e\.key === "Escape" && theaterOpen\) closeTheater\(\)/, "Escape does not close the hero demo.");
-assert.match(heroSource, /fullscreenchange[\s\S]+closeTheater\(\)/, "Leaving full screen does not close the hero demo.");
+for (const action of ["new-session", "restore", "open-diff"]) {
+  assert.ok([home, demoPage].every(html => html.includes(`data-directive="${action}"`)), `Demo action ${action} missing.`);
+}
+assert.match(demoScript, /sendDirective\("new-session"\)/, "The demo does not route its new-session shortcut into Tortie.");
+assert.match(demoScript, /keyboard\?\.lock\?\.\(\["KeyT"\]\)/, "The full-screen demo does not request Command T keyboard lock.");
+assert.match(demoScript, /e\.key === "Escape"[\s\S]+dialog\.close\(\)/, "Escape does not close the demo.");
+assert.match(demoScript, /fullscreenchange[\s\S]+dialog\?\.close\(\)/, "Leaving full screen does not close the demo.");
 assert.doesNotMatch(home + demoPage, /—/, "The live demo surfaces still contain an em dash.");
 assert.match(home, /class="download-actions"/, "The homepage close is missing its shared action row.");
 assert.match(home, /Free under the Apache 2\.0 license and built in public\./, "The open-source close is missing its concise license copy.");
@@ -320,14 +326,12 @@ for (const { file, html } of pages) {
   assert.ok(!html.includes(testFlightUrl), `${file} links TestFlight directly instead of ${iphoneUrl}.`);
 }
 
-// The Download section and the hero each gain an iPhone action: never blue, no
-// Apple mark. The macOS action stays first and the one blue action in each,
-// and the navigation keeps its one macOS action alone.
+// macOS keeps the primary action. The iPhone beta link follows without an Apple mark.
 const downloadSection = home.slice(home.indexOf('id="download"'), home.indexOf("</section>", home.indexOf('id="download"')));
 const iphoneAction = downloadSection.match(/<a class="([^"]+)" href="https:\/\/tortie\.sh\/iphone"[^>]*>([\s\S]*?)<\/a>/);
 assert.ok(iphoneAction, "The Download section is missing the Tortie for iPhone action.");
 assert.ok(iphoneAction[1].split(/\s+/).includes("btn"), "The iPhone action is not a button.");
-assert.ok(!iphoneAction[1].split(/\s+/).includes("btn-primary"), "The iPhone action is blue; the One Blue Rule keeps blue for macOS.");
+assert.ok(!iphoneAction[1].split(/\s+/).includes("btn-primary"), "The iPhone action must use the secondary treatment.");
 assert.doesNotMatch(iphoneAction[2], /<svg/, "The iPhone action carries a logo.");
 assert.match(iphoneAction[2], /Tortie for iPhone · Join the beta/, "The iPhone action does not say what it is.");
 assert.match(downloadSection, /Needs Tortie on your Mac · iOS 18\.1 or later/, "The iPhone action is missing its requirement line.");
@@ -335,15 +339,15 @@ assert.ok(
   downloadSection.indexOf(directDownloadUrl) < downloadSection.indexOf(iphoneUrl),
   "The macOS action must stay first in the Download section.",
 );
-assert.equal((downloadSection.match(/btn-primary/g) ?? []).length, 1, "The Download section must keep exactly one blue action.");
+assert.equal((downloadSection.match(/btn-primary/g) ?? []).length, 1, "The Download section must keep exactly one primary action.");
 const heroSection = home.slice(home.indexOf('<section class="hero'), home.indexOf("</section>", home.indexOf('<section class="hero')));
 assert.ok(heroSection.length > 0, "The homepage hero was not found.");
 const heroIphone = heroSection.match(/<a class="([^"]+)" href="https:\/\/tortie\.sh\/iphone"[^>]*>([\s\S]*?)<\/a>/);
 assert.ok(heroIphone, "The hero is missing the iPhone beta action.");
 assert.ok(heroIphone[1].split(/\s+/).includes("btn"), "The hero's iPhone action is not a button.");
-assert.ok(!heroIphone[1].split(/\s+/).includes("btn-primary"), "The hero's iPhone action is blue; the One Blue Rule keeps blue for macOS.");
+assert.ok(!heroIphone[1].split(/\s+/).includes("btn-primary"), "The hero's iPhone action must use the secondary treatment.");
 assert.doesNotMatch(heroIphone[2], /<svg/, "The hero's iPhone action carries a logo.");
-assert.equal((heroSection.match(/btn-primary/g) ?? []).length, 1, "The hero must keep exactly one blue action.");
+assert.equal((heroSection.match(/btn-primary/g) ?? []).length, 1, "The hero must keep exactly one primary action.");
 assert.ok(
   heroSection.indexOf(directDownloadUrl) < heroSection.indexOf(iphoneUrl),
   "The macOS action must stay first in the hero.",
@@ -370,4 +374,4 @@ const remoteNav = docsHome.indexOf('href="/docs/remote-machines/"');
 const iphoneNav = docsHome.indexOf('href="/docs/your-iphone/"');
 assert.ok(remoteNav >= 0 && iphoneNav > remoteNav, "Your iPhone must sit beside Remote machines in the docs navigation.");
 
-console.log(`Site routes verified: ${sitePages.length} shared headers with GitHub stars, direct downloads, and Vercel Analytics; 13 responsive Pixel Tortie illustrations; atomic navigation, canonical comparison redirects, hero copy, stable closing actions, and persistent comparison controls; privacy and support pages built, in the sitemap, in ${footerPages.length} footers, with no form, field or cookie; /iphone a temporary redirect to TestFlight that no page bypasses, one blue action beside the iPhone one in the hero and Download, and the Your iPhone docs page.`);
+console.log(`Site routes verified: ${sitePages.length} shared headers with GitHub stars, direct downloads, and Vercel Analytics; After Hours artwork, 13 responsive Pixel Tortie illustrations, five films and an on-demand demo; atomic navigation, canonical comparison redirects, hero copy, stable closing actions, and persistent comparison controls; privacy and support pages built, in the sitemap, in ${footerPages.length} footers, with no form, field or cookie; /iphone a temporary redirect to TestFlight that no page bypasses, one primary action beside the iPhone one in the hero and Download, and the Your iPhone docs page.`);

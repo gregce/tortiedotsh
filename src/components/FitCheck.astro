@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { TORTIE_MACOS_DOWNLOAD_URL } from "../data/site-links";
 
 const questions = [
@@ -23,355 +24,238 @@ const questions = [
     choices: ["Steer live sessions with the project beside them", "Delegate tasks and review the results later"],
   },
 ];
+const outcomes = {
+  tortie: {
+    label: "Agent multiplexer",
+    title: "Tortie is built for this.",
+    copy: "Keep provider-specific terminal agents alive across projects, with files, diffs, search, and Git in one window.",
+    primary: "Download Tortie",
+    primaryHref: TORTIE_MACOS_DOWNLOAD_URL,
+    compare: "Compare agent multiplexers",
+    compareHref: "/compare/agent-multiplexers/"
+  },
+  code: {
+    label: "Code IDE",
+    title: "A Code IDE may fit better.",
+    copy: "If one editor-centered project is your home base and sessions can follow the window, start with the Code IDE comparison.",
+    primary: "See Code IDE alternatives",
+    primaryHref: "/compare/editors/",
+    compare: "",
+    compareHref: ""
+  },
+  orchestrator: {
+    label: "Agent orchestrator",
+    title: "An orchestrator may fit better.",
+    copy: "Delegate tasks and review completed work instead of steering live sessions.",
+    primary: "See orchestrator alternatives",
+    primaryHref: "/compare/orchestrators/",
+    compare: "",
+    compareHref: ""
+  }
+};
+const paths = [
+  { key: "tortie", title: "Tortie", copy: "Agent multiplexer", href: outcomes.tortie.compareHref },
+  { key: "code", title: "Code IDE", copy: "Editor-first workflow", href: outcomes.code.primaryHref },
+  { key: "orchestrator", title: "Agent orchestrator", copy: "Delegate and review", href: outcomes.orchestrator.primaryHref },
+];
 ---
 
-<section class="fit-check" aria-labelledby="fit-check-title">
+<section class="fit-check" id="fit" aria-labelledby="fit-check-title" data-fit-check>
   <div class="container">
-    <div class="fit-shell" data-fit-check data-result="neutral" data-step="1" data-direction="false">
-      <header class="fit-intro">
-        <h2 id="fit-check-title">Still wondering if Tortie is for you?</h2>
-        <p>Five quick questions to see whether Tortie fits the way you work.</p>
-        <div class="fit-progress" aria-hidden="true">
-          {questions.map((_, index) => <i data-progress-node class:list={{ current: index === 0 }}></i>)}
-        </div>
-        <p class="fit-count"><strong data-question-number>01</strong> / 05</p>
-      </header>
-
-      <div class="fit-stage">
-      <div class="fit-question" aria-live="polite">
-        <h3 data-question>{questions[0].prompt}</h3>
-        <div class="fit-choices" data-choices>
-          {questions[0].choices.map((choice, index) => (
-            <button type="button" data-choice={index}>
-              <span class="choice-marker" aria-hidden="true"></span>
-              <span>{choice}</span>
-            </button>
-          ))}
-        </div>
-        <div class="fit-controls">
-          <button type="button" class="fit-text-button" data-back disabled aria-label="Go to the previous question">
-            <span aria-hidden="true">←</span> Back
-          </button>
-          <button type="button" class="fit-text-button" data-reset hidden>
-            <span aria-hidden="true">↻</span> Start over
-          </button>
+    <header>
+      <h2 id="fit-check-title">Still wondering if Tortie is for you?</h2>
+      <p>Five quick questions to see whether Tortie fits the way you work.</p>
+      <div class="progress" aria-hidden="true">
+        <div class="track">
+          <img class="rooftops" src="/marketing/after-hours/rooftops.png" width="232" height="60" alt="" loading="lazy" />
+          <span class="distance"></span>
+          {questions.map((_, step) => <i class:list={{ filled: !step }}></i>)}
+          <picture>
+            <source srcset="/illustrations/pixel-tortie/10-mascot-accent-square.avif" type="image/avif" />
+            <img class="pixel-mark" src="/illustrations/pixel-tortie/10-mascot-accent-square.webp" width="78" height="78" alt="" loading="lazy" />
+          </picture>
         </div>
       </div>
-
-      <div class="fit-map" aria-label="Possible fit check results">
-        <picture class="fit-mascot">
-          <source srcset="/illustrations/pixel-tortie/10-mascot-accent-square.avif" type="image/avif" />
-          <img src="/illustrations/pixel-tortie/10-mascot-accent-square.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async" />
-        </picture>
-        <svg class="fit-routes" viewBox="0 0 800 430" preserveAspectRatio="none" aria-hidden="true">
-          <path class="route route-stem stem-one" data-route-step="1" d="M74 375 H158" />
-          <path class="route route-stem stem-two" data-route-step="2" d="M158 375 H252" />
-          <path class="route route-stem stem-three" data-route-step="3" d="M252 375 H302 L352 325" />
-          <path class="route route-stem stem-four" data-route-step="4" d="M352 325 H430" />
-          <path class="route route-choice route-tortie" d="M352 325 H462 V63 H552" />
-          <path class="route route-choice route-code" d="M352 325 H486 V149 H552" />
-          <path class="route route-choice route-orchestrator" d="M352 325 H510 V235 H552" />
-          <path class="route route-progress route-progress-near progress-tortie" d="M352 325 H462 V180" />
-          <path class="route route-progress route-progress-far progress-tortie" d="M462 180 V63 H552" />
-          <path class="route route-progress route-progress-near progress-code" d="M352 325 H486 V235" />
-          <path class="route route-progress route-progress-far progress-code" d="M486 235 V149 H552" />
-          <path class="route route-progress route-progress-near progress-orchestrator" d="M352 325 H510 V280" />
-          <path class="route route-progress route-progress-far progress-orchestrator" d="M510 280 V235 H552" />
-          <rect class="route-junction" x="343" y="316" width="18" height="18" rx="1" />
-        </svg>
-
-        <div class="fit-destinations">
-          <a class="fit-destination destination-tortie" href="/compare/agent-multiplexers/">
-            <strong>Tortie</strong><span>Agent multiplexer</span>
+    </header>
+    <div class="questions">
+      {questions.map((item, n) => (
+        <div data-question hidden={n !== 0}>
+          <p class="label">Question {String(n + 1).padStart(2, "0")} of {String(questions.length).padStart(2, "0")}</p>
+          <h3 tabindex="-1">{item.prompt}</h3>
+          <div class="answers">
+            {item.choices.map((choice, i) => (
+              <button type="button" data-choice={i}><span>{choice}</span> <Icon name="next" /></button>
+            ))}
+          </div>
+        </div>
+      ))}
+      {Object.entries(outcomes).map(([key, outcome]) => (
+        <div data-result-panel={key} hidden>
+          <p class="label">{outcome.label}</p>
+          <h3 tabindex="-1">{outcome.title}</h3>
+          <p class="result-copy">{outcome.copy}</p>
+          <div class="result-actions">
+            <a class="btn btn-primary" href={outcome.primaryHref}>{outcome.primary}</a>
+            {outcome.compare && <a href={outcome.compareHref}>{outcome.compare} <Icon name="next" /></a>}
+          </div>
+        </div>
+      ))}
+      <div class="controls">
+        <button type="button" data-back disabled><Icon name="previous" size={16} /> Back</button>
+        <button type="button" data-reset hidden><Icon name="reset" size={16} /> Start over</button>
+      </div>
+    </div>
+    <div class="paths">
+      <p>Each result is a link. <a href="/compare/agent-multiplexers/">See more options <Icon name="next" size={15} /></a></p>
+      <nav aria-label="Possible fit check results">
+        {paths.map(path => (
+          <a href={path.href} data-path={path.key}>
+            <span><strong>{path.title}</strong>{path.copy}</span>
+            <Icon name="next" />
           </a>
-          <a class="fit-destination destination-code" href="/compare/editors/">
-            <strong>Code IDE</strong><span>Editor-first workflow</span>
-          </a>
-          <a class="fit-destination destination-orchestrator" href="/compare/orchestrators/">
-            <strong>Agent orchestrator</strong><span>Delegate and review</span>
-          </a>
-        </div>
-
-        <p class="fit-helper" data-helper>Each result is a link. <a href="/compare/agent-multiplexers/">See more options <span aria-hidden="true">→</span></a></p>
-      </div>
-
-      <div class="fit-result" data-result-panel hidden aria-live="polite">
-        <p class="fit-result-label" data-result-label>Agent multiplexer</p>
-        <h3 data-result-title>Tortie is built for this.</h3>
-        <p data-result-copy>Keep provider-specific terminal agents alive across projects, with files, diffs, search, and Git in one window.</p>
-        <div class="fit-result-actions">
-          <a class="btn btn-primary" data-primary-result href={TORTIE_MACOS_DOWNLOAD_URL}>Download Tortie</a>
-          <a data-compare-result href="/compare/agent-multiplexers/">Compare agent multiplexers <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="fit-result-controls">
-          <button type="button" class="fit-text-button" data-back-result><span aria-hidden="true">←</span> Back</button>
-          <button type="button" class="fit-text-button" data-reset-result><span aria-hidden="true">↻</span> Start over</button>
-        </div>
-      </div>
-      </div>
+        ))}
+      </nav>
     </div>
   </div>
 </section>
 
-<script define:vars={{ questions, downloadUrl: TORTIE_MACOS_DOWNLOAD_URL }} is:inline>
-  (function () {
-    var outcomes = {
-      tortie: {
-        label: "Agent multiplexer",
-        title: "Tortie is built for this.",
-        copy: "Keep provider-specific terminal agents alive across projects, with files, diffs, search, and Git in one window.",
-        primary: "Download Tortie",
-        primaryHref: downloadUrl,
-        compare: "Compare agent multiplexers",
-        compareHref: "/compare/agent-multiplexers/"
-      },
-      code: {
-        label: "Code IDE",
-        title: "A Code IDE may fit better.",
-        copy: "If one editor-centered project is your home base and sessions can follow the window, start with the Code IDE comparison.",
-        primary: "See Code IDE alternatives",
-        primaryHref: "/compare/editors/",
-        compare: "",
-        compareHref: ""
-      },
-      orchestrator: {
-        label: "Agent orchestrator",
-        title: "An orchestrator may fit better.",
-        copy: "Delegate tasks and review completed work instead of steering live sessions.",
-        primary: "See orchestrator alternatives",
-        primaryHref: "/compare/orchestrators/",
-        compare: "",
-        compareHref: ""
-      }
+<script>
+  // Columns follow the original tie-break order of multiplexer, editor, orchestrator.
+  const keys = ["tortie", "code", "orchestrator"];
+  const weights = [
+    [[2, 0, 1], [0, 2, 0]],
+    [[2, 0, 0], [0, 2, 0]],
+    [[2, 0, 0], [0, 0, 2]],
+    [[2, 0, 1], [0, 1, 0]],
+    [[2, 1, 0], [0, 0, 3]],
+  ];
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>("[data-fit-check]");
+    if (!root) return;
+    const questions = [...root.querySelectorAll<HTMLElement>("[data-question]")];
+    const results = [...root.querySelectorAll<HTMLElement>("[data-result-panel]")];
+    const paths = [...root.querySelectorAll<HTMLElement>("[data-path]")];
+    const stops = [...root.querySelectorAll("i")];
+    const back = root.querySelector<HTMLButtonElement>("[data-back]")!;
+    const reset = root.querySelector<HTMLButtonElement>("[data-reset]")!;
+    const answers: number[] = [];
+    const render = () => {
+      const step = answers.length;
+      const totals = keys.map((_, column) =>
+        answers.reduce((sum, choice, row) => sum + weights[row][choice][column], 0));
+      const key = step < 2 ? "neutral" : keys[totals.indexOf(Math.max(...totals))];
+      const panel = questions[step] ?? results.find(el => el.dataset.resultPanel === key)!;
+      for (const element of [...questions, ...results]) element.hidden = element !== panel;
+      const progress = Math.min(1, step / (questions.length - 1));
+      root.style.setProperty("--progress", String(progress));
+      root.dataset.result = key;
+      stops.forEach((stop, i) => stop.classList.toggle("filled", i <= step));
+      paths.forEach(link => link.classList.toggle("suggested", link.dataset.path === key));
+      back.disabled = step === 0;
+      reset.hidden = step === 0;
+      panel.querySelector("h3")!.focus({ preventScroll: true });
+      const bounds = panel.getBoundingClientRect();
+      if (bounds.top < 90 || bounds.bottom > innerHeight - 35) panel.scrollIntoView({ block: "start" });
     };
-
-    function init(root) {
-      if (!root || root.dataset.ready === "true") return;
-      root.dataset.ready = "true";
-      var answers = [];
-      var step = 0;
-      var question = root.querySelector("[data-question]");
-      var choices = root.querySelector("[data-choices]");
-      var number = root.querySelector("[data-question-number]");
-      var nodes = Array.from(root.querySelectorAll("[data-progress-node]"));
-      var back = root.querySelector("[data-back]");
-      var reset = root.querySelector("[data-reset]");
-      var backResult = root.querySelector("[data-back-result]");
-      var resetResult = root.querySelector("[data-reset-result]");
-      var panel = root.querySelector("[data-result-panel]");
-      var choiceButtons = Array.from(choices.querySelectorAll("[data-choice]"));
-      var routeSteps = Array.from(root.querySelectorAll("[data-route-step]"));
-
-      function provisionalResult() {
-        var score = { tortie: 0, code: 0, orchestrator: 0 };
-        answers.forEach(function (answer, index) {
-          if (index === 0) answer === 0 ? (score.tortie += 2, score.orchestrator += 1) : score.code += 2;
-          if (index === 1) answer === 0 ? score.tortie += 2 : score.code += 2;
-          if (index === 2) answer === 0 ? score.tortie += 2 : score.orchestrator += 2;
-          if (index === 3) answer === 0 ? (score.tortie += 2, score.orchestrator += 1) : score.code += 1;
-          if (index === 4) answer === 0 ? (score.tortie += 2, score.code += 1) : score.orchestrator += 3;
-        });
-        return Object.keys(score).sort(function (a, b) { return score[b] - score[a]; })[0];
-      }
-
-      function setRoute() {
-        root.dataset.direction = answers.length >= 2 ? "true" : "false";
-        root.dataset.result = answers.length >= 2 ? provisionalResult() : "neutral";
-      }
-
-      function renderQuestion() {
-        panel.hidden = true;
-        root.classList.remove("is-complete");
-        var item = questions[step];
-        question.textContent = item.prompt;
-        item.choices.forEach(function (label, index) {
-          var button = choiceButtons[index];
-          button.dataset.choice = String(index);
-          button.lastElementChild.textContent = label;
-        });
-        number.textContent = String(step + 1).padStart(2, "0");
-        root.dataset.step = String(step + 1);
-        routeSteps.forEach(function (path) {
-          path.classList.toggle("is-revealed", Number(path.dataset.routeStep) <= answers.length);
-        });
-        nodes.forEach(function (node, index) {
-          node.classList.toggle("complete", index < step);
-          node.classList.toggle("current", index === step);
-        });
-        back.disabled = step === 0;
-        reset.hidden = answers.length === 0;
-        setRoute();
-        var first = choiceButtons[0];
-        if (step > 0 && first) first.focus({ preventScroll: true });
-      }
-
-      function renderResult() {
-        var key = provisionalResult();
-        var result = outcomes[key];
-        root.dataset.result = key;
-        root.dataset.direction = "true";
-        root.dataset.step = "5";
-        routeSteps.forEach(function (path) { path.classList.add("is-revealed"); });
-        root.classList.add("is-complete");
-        question.textContent = "Your path";
-        number.textContent = "05";
-        nodes.forEach(function (node) { node.classList.add("complete"); node.classList.remove("current"); });
-        root.querySelector("[data-result-label]").textContent = result.label;
-        root.querySelector("[data-result-title]").textContent = result.title;
-        root.querySelector("[data-result-copy]").textContent = result.copy;
-        var primary = root.querySelector("[data-primary-result]");
-        primary.textContent = result.primary;
-        primary.href = result.primaryHref;
-        var compare = root.querySelector("[data-compare-result]");
-        compare.hidden = !result.compare;
-        if (result.compare) {
-          compare.innerHTML = result.compare + ' <span aria-hidden="true">→</span>';
-          compare.href = result.compareHref;
-        }
-        panel.hidden = false;
-        panel.focus && panel.focus({ preventScroll: true });
-      }
-
-      choices.addEventListener("click", function (event) {
-        var button = event.target.closest("[data-choice]");
-        if (!button) return;
-        answers[step] = Number(button.dataset.choice);
-        if (step === questions.length - 1) renderResult();
-        else { step += 1; renderQuestion(); }
-      });
-      back.addEventListener("click", function () {
-        if (step === 0) return;
-        if (root.classList.contains("is-complete")) root.classList.remove("is-complete");
-        answers.pop();
-        step -= 1;
-        renderQuestion();
-      });
-      reset.addEventListener("click", function () {
-        answers = [];
-        step = 0;
-        renderQuestion();
-      });
-      backResult.addEventListener("click", function () {
-        answers.pop();
-        step = questions.length - 1;
-        renderQuestion();
-      });
-      resetResult.addEventListener("click", function () {
-        answers = [];
-        step = 0;
-        renderQuestion();
-      });
-      renderQuestion();
+    for (const choice of root.querySelectorAll<HTMLButtonElement>("[data-choice]")) {
+      choice.addEventListener("click", () => { answers.push(Number(choice.dataset.choice)); render(); });
     }
-
-    function initAll() { document.querySelectorAll("[data-fit-check]").forEach(init); }
-    initAll();
-    document.addEventListener("astro:page-load", initAll);
-  })();
+    back.addEventListener("click", () => { answers.pop(); render(); });
+    reset.addEventListener("click", () => { answers.length = 0; render(); });
+  });
 </script>
 
 <style>
-  .fit-check { padding: clamp(56px, 6vw, 80px) 0; border-bottom: 1px solid var(--border); background: var(--bg-marketing); }
-  .fit-check .container { max-width: 1240px; }
-  .fit-shell { display: grid; grid-template-columns: minmax(280px, 31%) minmax(0, 1fr); min-height: 440px; background: #020304; }
-  .fit-intro { padding: 38px 48px 34px 0; }
-  .fit-intro h2 { max-width: 11ch; margin: 0; font-size: clamp(32px, 3vw, 40px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
-  .fit-intro > p:not(.fit-count) { max-width: 26ch; margin: var(--space-6) 0 0; color: var(--text-secondary); font-size: 15px; line-height: 1.5; }
-  .fit-progress { display: flex; align-items: center; width: 196px; margin-top: 34px; }
-  .fit-progress i { position: relative; z-index: 1; display: block; width: 12px; height: 12px; margin-right: 27px; border: 2px solid var(--border-strong); border-radius: 50%; background: #020304; }
-  .fit-progress i:not(:last-child)::after { position: absolute; top: 3px; left: 10px; width: 31px; height: 2px; content: ""; background: var(--border-strong); }
-  .fit-progress i.complete { border-color: var(--accent); background: var(--accent); }
-  .fit-progress i.complete::after { background: var(--accent); }
-  .fit-progress i.current { border-color: var(--accent); }
-  .fit-count { margin: var(--space-6) 0 0; color: var(--text-muted); font-family: var(--font-mono); font-size: 13px; }
-  .fit-count strong { color: var(--text-primary); font-weight: var(--weight-medium); }
-
-  .fit-stage { position: relative; min-width: 0; min-height: 440px; overflow: hidden; }
-  .fit-question { position: absolute; z-index: 4; top: 32px; left: 24px; width: min(420px, 50%); height: 286px; }
-  .fit-question h3 { display: flex; align-items: flex-start; height: 108px; margin: 0 0 14px; font-size: clamp(21px, 2vw, 27px); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
-  .fit-choices { display: grid; gap: var(--space-5); }
-  .fit-choices button { display: grid; grid-template-columns: 18px 1fr; align-items: center; gap: var(--space-5); height: 54px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--r-sm); background: rgba(9, 11, 14, .88); color: var(--text-primary); font: inherit; line-height: 1.3; text-align: left; cursor: pointer; transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
-  .fit-choices button:hover { border-color: var(--accent); background: var(--accent-wash); }
-  .choice-marker { width: 16px; height: 16px; border: 2px solid var(--text-disabled); border-radius: 50%; box-shadow: inset 0 0 0 3px #090b0e; }
-  .fit-choices button:hover .choice-marker { border-color: var(--accent); background: var(--accent); }
-  .fit-controls { display: flex; gap: var(--space-8); margin-top: 16px; }
-  .fit-text-button { padding: 0; border: 0; background: transparent; color: var(--accent-text); font: inherit; cursor: pointer; }
-  .fit-text-button:disabled { color: var(--text-disabled); cursor: default; }
-
-  .fit-map { position: absolute; inset: 0; overflow: hidden; }
-  .fit-mascot { position: absolute; z-index: 2; left: 2%; bottom: 0; width: 86px; height: 86px; }
-  .fit-mascot img { width: 100%; height: 100%; object-fit: cover; }
-  .fit-routes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .route { fill: none; stroke: var(--border-strong); stroke-width: 4; stroke-dasharray: 5 6; stroke-linejoin: miter; vector-effect: non-scaling-stroke; opacity: .42; transition: stroke var(--dur-panel) var(--ease-out), opacity var(--dur-panel) var(--ease-out); }
-  .route-stem.is-revealed { stroke: var(--accent); opacity: .9; }
-  .route-progress { opacity: 0; }
-  .fit-shell[data-step="4"][data-result="tortie"] .route-progress-near.progress-tortie,
-  .fit-shell[data-step="4"][data-result="code"] .route-progress-near.progress-code,
-  .fit-shell[data-step="4"][data-result="orchestrator"] .route-progress-near.progress-orchestrator,
-  .fit-shell[data-step="5"][data-result="tortie"] .route-progress.progress-tortie,
-  .fit-shell[data-step="5"][data-result="code"] .route-progress.progress-code,
-  .fit-shell[data-step="5"][data-result="orchestrator"] .route-progress.progress-orchestrator { stroke: var(--accent); opacity: .95; }
-  .route-junction { fill: var(--border-strong); opacity: 1; transition: fill var(--dur-panel) var(--ease-out); }
-  .fit-shell[data-step="3"] .route-junction, .fit-shell[data-step="4"] .route-junction, .fit-shell[data-step="5"] .route-junction { fill: var(--status-attention); }
-  .fit-destinations { position: absolute; z-index: 3; top: 22px; right: 0; display: grid; gap: 16px; width: min(240px, 31%); }
-  .fit-destination { display: grid; min-height: 70px; align-content: center; padding: 10px 16px; border-left: 1px solid var(--border-strong); color: var(--text-secondary); background: #020304; }
-  .fit-destination strong { font-size: 15px; letter-spacing: .02em; text-transform: uppercase; }
-  .fit-destination span { margin-top: 2px; color: var(--text-muted); font-size: 12px; }
-  .fit-shell[data-direction="true"][data-result="tortie"] .destination-tortie, .fit-shell[data-direction="true"][data-result="code"] .destination-code, .fit-shell[data-direction="true"][data-result="orchestrator"] .destination-orchestrator { border-color: var(--accent); color: var(--accent-text); background: #0b1824; }
-  .fit-helper { position: absolute; right: 0; bottom: 14px; margin: 0; color: var(--text-muted); font-size: 12px; }
-  .fit-helper a { margin-left: 4px; }
-
-  .fit-result { position: absolute; z-index: 4; top: 28px; left: 24px; width: min(460px, 53%); }
-  .fit-result[hidden] { display: none; }
-  .is-complete .fit-question { display: none; }
-  .fit-result-label { margin: 0 0 var(--space-5); color: var(--accent-text); font-size: 11px; font-weight: var(--weight-semibold); letter-spacing: .04em; text-transform: uppercase; }
-  .fit-result h3 { max-width: 17ch; margin: 0; font-size: clamp(25px, 2.2vw, 32px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
-  .fit-result > p:not(.fit-result-label) { max-width: 43ch; margin: var(--space-6) 0 0; color: var(--text-secondary); line-height: 1.5; }
-  .fit-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); margin-top: var(--space-7); }
-  .fit-result-controls { display: flex; gap: var(--space-8); margin-top: var(--space-6); }
-
-  @media (max-width: 900px) {
-    .fit-shell { grid-template-columns: 1fr; }
-    .fit-intro { display: grid; grid-template-columns: 1fr auto; column-gap: 32px; padding: 0 0 28px; }
-    .fit-intro h2 { max-width: none; }
-    .fit-intro > p:not(.fit-eyebrow, .fit-count) { grid-column: 1; }
-    .fit-progress { grid-column: 2; grid-row: 2; align-self: end; margin-top: 0; }
-    .fit-count { grid-column: 2; grid-row: 3; }
-    .fit-stage { min-height: 440px; }
+  .fit-check {
+    background: var(--bg-sidebar);
+    border-block: 1px solid var(--border);
+    padding-block: clamp(70px, 7.6vw, 120px) clamp(55px, 6vw, 80px);
   }
-  @media (max-width: 640px) {
-    .fit-check { padding: 44px 0; }
-    .fit-intro { display: block; padding: 0 0 22px; }
-    .fit-intro h2 { max-width: 12ch; font-size: 30px; line-height: 1.05; }
-    .fit-intro > p:not(.fit-count) { max-width: 31ch; margin-top: 12px; font-size: 14px; line-height: 1.45; }
-    .fit-progress { display: inline-flex; width: 166px; margin-top: 22px; vertical-align: middle; }
-    .fit-progress i { margin-right: 20px; }
-    .fit-progress i:not(:last-child)::after { width: 24px; }
-    .fit-count { display: inline-block; margin: 0 0 0 10px; vertical-align: -3px; }
-
-    .fit-stage { min-height: 535px; }
-    .fit-question, .fit-result { top: 20px; left: 0; width: 100%; }
-    .fit-question { height: 260px; }
-    .fit-question h3 { height: 90px; margin-bottom: 12px; font-size: 22px; }
-    .fit-choices { gap: 8px; }
-    .fit-choices button { height: 56px; }
-    .fit-controls { margin-top: 12px; font-size: 14px; }
-
-    .fit-map { top: 315px; height: 220px; }
-    .fit-mascot { left: 0; bottom: 0; width: 58px; height: 58px; }
-    .fit-routes { left: 0; width: 75%; }
-    .fit-destinations { top: 8px; right: 0; gap: 6px; width: 48%; }
-    .fit-destination { min-height: 44px; padding: 5px 9px; }
-    .fit-destination strong { font-size: 12px; line-height: 1.15; }
-    .fit-destination span { margin-top: 1px; font-size: 10px; line-height: 1.25; }
-    .fit-helper { right: 0; bottom: 2px; display: block; max-width: 70%; font-size: 10px; text-align: right; }
-
-    .fit-result { max-width: 100%; }
-    .fit-result h3 { font-size: 28px; }
-    .fit-result > p:not(.fit-result-label) { max-width: 36ch; font-size: 14px; line-height: 1.45; }
-    .fit-result-actions { gap: 12px; margin-top: 18px; }
-    .fit-result-actions .btn { height: 40px; padding: 0 16px; font-size: 14px; }
-    .fit-result-actions > a:not(.btn) { font-size: 13px; }
-    .fit-result-controls { margin-top: 14px; font-size: 14px; }
+  .container { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 58px 11%; align-items: start; }
+  h2 { font-size: clamp(42px, 4.4vw, 64px); line-height: 1; }
+  header p { font-size: 17px; line-height: 1.55; margin-top: 20px; max-width: 36ch; }
+  .progress { margin-top: 92px; padding: 0 31px 42px; }
+  .track { max-width: 380px; position: relative; display: flex; justify-content: space-between; align-items: center; }
+  .rooftops {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -65%;
+    width: 116%;
+    max-width: none;
+    image-rendering: pixelated;
+  }
+  .track::after, .distance { content: ""; height: 2px; position: absolute; inset: calc(50% - 1px) 0 auto; }
+  .track::after { background: repeating-linear-gradient(to right, var(--accent) 0 3px, transparent 3px 7px); opacity: .6; }
+  .distance { background: var(--accent); transform-origin: left; transform: scaleX(var(--progress, 0)); transition: transform .45s var(--ease-out); }
+  .track i { z-index: 1; background: var(--border-strong); width: 11px; height: 11px; border: 2px solid var(--bg-sidebar); }
+  .track i:first-of-type { margin-left: -5.5px; }
+  .track i:last-of-type { margin-right: -5.5px; }
+  .track .filled { background: var(--accent); }
+  picture {
+    position: absolute;
+    bottom: 4px;
+    left: calc(var(--progress, 0) * 100%);
+    translate: -50% 0;
+    width: 78px;
+    transition: left .46s var(--ease-out);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .questions { min-height: 300px; }
+  .label { color: var(--accent); font-weight: 650; font-size: 14px; margin-bottom: 14px; }
+  h3 { font-size: clamp(27px, 2.4vw, 36px); line-height: 1.24; letter-spacing: -.02em; max-width: 36ch; font-weight: 470; text-wrap: pretty; }
+  .answers { display: grid; gap: 10px; margin-top: 24px; }
+  .answers button {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    min-height: 57px;
+    text-align: left;
+    padding: 12px 20px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .controls, .result-actions { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 15px; }
+  .controls button, .result-actions a, .paths p a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-weight: 650; }
+  .controls button { font-size: 14px; color: var(--text-secondary); }
+  .result-actions { margin-top: 22px; font-size: 14px; }
+  .result-copy { margin-top: 18px; max-width: 52ch; }
+  .paths { grid-column: 1/-1; border-top: 1px solid var(--border); padding-top: 29px; display: grid; grid-template-columns: 24% auto; gap: 30px; align-items: center; }
+  .paths p { font-size: 14px; color: var(--text-muted); }
+  .paths p a { display: flex; width: fit-content; }
+  .paths nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  nav a { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--text-primary); border-left: 1px solid var(--border-strong); padding-left: clamp(12px, 1.7vw, 24px); }
+  nav strong { display: block; color: var(--text-primary); font-size: 16px; line-height: 1.36; font-weight: 660; margin-bottom: 3px; }
+  nav span { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+  nav a:is(:hover, .suggested), nav a:is(:hover, .suggested) strong { color: var(--accent); border-color: var(--accent); }
+  @media (hover: hover) {
+    .answers button:hover, .controls button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .answers button :global(svg) { transition: transform .25s var(--ease-out); }
+    .answers button:hover :global(svg) { transform: translateX(4px); }
+  }
+  @media (max-width: 1000px) {
+    .container { grid-template-columns: 40% minmax(0,1fr); gap: 34px 6%; }
+    .progress { margin-top: 76px; padding-inline: 21px; }
+    picture { width: 63px; }
+    .paths { grid-template-columns: 1fr; gap: 12px; padding-top: 16px; }
+    .paths p { display: flex; gap: 8px; align-items: center; }
+  }
+  @media (max-width: 700px) {
+    .fit-check { padding-block: 54px 36px; }
+    .container { grid-template-columns: 1fr; gap: 30px; }
+    h2 { max-width: 17ch; font-size: clamp(37px, 10.6vw, 48px); }
+    header p { margin-top: 14px; font-size: 16px; }
+    .progress { margin: 68px auto 0; max-width: 425px; padding: 0 24px 27px; }
+    picture { width: 59px; }
+    .answers { margin-top: 18px; }
+    .answers button { padding: 12px 14px; font-size: 15px; }
+    .paths nav { grid-template-columns: 1fr; gap: 0; }
+    nav a { padding: 14px 0; border-left: none; border-top: 1px solid var(--border); }
+    .paths p { flex-wrap: wrap; gap: 0 6px; }
   }
 </style>

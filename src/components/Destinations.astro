@@ -1,25 +1,61 @@
 ---
 import changelog from "../data/changelog.json";
+import Icon from "./Icon.astro";
+
 const latest = changelog.releases[0];
 const destinations = [
-  { title: "Compare", copy: "See where Tortie fits in the broader ecosystem. Learn what other tools do, too.", href: "/compare/agent-multiplexers/", action: "Explore comparisons" },
-  { title: "Docs", copy: "Learn the concepts, shortcuts, and recovery model.", href: "/docs/", action: "Read the docs" },
-  { title: "Changelog", copy: `Latest release: ${latest.version} · ${latest.date}.`, href: "/docs/changelog/", action: "See what’s new" },
+  { title: "Compare", copy: "See where Tortie fits in the broader ecosystem. Learn what other tools do, too.", href: "/compare/agent-multiplexers/", action: "Explore comparisons", mark: "11-compare" },
+  { title: "Docs", copy: "Learn the concepts, shortcuts, and recovery model.", href: "/docs/", action: "Read the docs", mark: "12-docs" },
+  { title: "Changelog", copy: `Latest release: ${latest.version} · ${latest.date}.`, href: "/docs/changelog/", action: "See what’s new", mark: "13-changelog" },
 ];
 ---
 
-<section class="destinations" aria-label="Explore Tortie"><div class="container destination-grid">
-  {destinations.map((destination) => <article><h2>{destination.title}</h2><p>{destination.copy}</p><a href={destination.href}>{destination.action} <span aria-hidden="true">→</span></a></article>)}
-</div></section>
+<section class="destinations" aria-label="Explore Tortie">
+  <div class="container">
+    {destinations.map(({ title, copy, href, action, mark }) => (
+      <a href={href}>
+        <picture>
+          <source srcset={`/illustrations/pixel-tortie/${mark}-icon-square.avif`} type="image/avif" />
+          <img class="pixel-mark" src={`/illustrations/pixel-tortie/${mark}-icon-square.webp`} alt="" width="80" height="80" loading="lazy" decoding="async" />
+        </picture>
+        <h2>{title}</h2>
+        <p>{copy}</p>
+        <span>{action} <Icon name="next" /></span>
+      </a>
+    ))}
+  </div>
+</section>
 
 <style>
-  .destinations { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .destination-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .destination-grid article { min-width: 0; padding: clamp(40px, 6vw, 72px) clamp(24px, 4vw, 48px); border-right: 1px solid var(--border); }
-  .destination-grid article:first-child { padding-left: 0; }
-  .destination-grid article:last-child { padding-right: 0; border-right: 0; }
-  .destination-grid h2 { margin: 0; font-size: 20px; line-height: 1.25; }
-  .destination-grid p { min-height: 3.2em; margin: var(--space-5) 0 var(--space-7); color: var(--text-secondary); font-size: 15px; line-height: 1.65; }
-  .destination-grid a { font-size: 14px; }
-  @media (max-width: 720px) { .destination-grid { grid-template-columns: 1fr; } .destination-grid article, .destination-grid article:first-child, .destination-grid article:last-child { padding: 32px 0; border-right: 0; border-bottom: 1px solid var(--border); } .destination-grid article:last-child { border-bottom: 0; } .destination-grid p { min-height: 0; } }
+  .destinations { padding-block: clamp(70px, 8vw, 120px); }
+  a {
+    display: grid;
+    grid-template-columns: 8% 24% 1fr auto;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  picture, span { transition: transform .3s var(--ease-out); }
+  img { margin-left: -10%; }
+  h2 { color: var(--text-primary); font-size: clamp(32px, 3vw, 46px); }
+  p { max-width: 45ch; line-height: 1.55; }
+  span { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 650; }
+  @media (hover: hover) {
+    a:hover picture { transform: translateY(-5px); }
+    a:hover span { transform: translateX(4px); }
+  }
+  @media (max-width: 990px) {
+    a { grid-template-columns: 9% 1fr auto; gap: 4px 18px; }
+    p { grid-area: 2/2; }
+    picture { grid-row: 1/3; }
+    span { grid-area: 1/3/3; }
+  }
+  @media (max-width: 700px) {
+    .destinations { padding-block: 34px 62px; }
+    a { grid-template-columns: clamp(48px, 15vw, 60px) 1fr; gap: 8px 16px; align-items: start; padding: 29px 0; }
+    picture { grid-area: 1/1/4; }
+    p { font-size: 15px; }
+    span { grid-area: 3/2; margin-top: 5px; }
+  }
 </style>

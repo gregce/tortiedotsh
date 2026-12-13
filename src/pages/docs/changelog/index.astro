@@ -21,8 +21,8 @@ const releases = changelog.releases.map((release) => ({
 }));
 ---
 
-<BaseLayout title="Changelog — Tortie docs" description={description} canonicalPath="/docs/changelog/" bodyClass="docs-body" themeColor="#000000">
-    <DocsShell currentPath="/docs/changelog/" current="changelog">
+<BaseLayout title="Changelog — Tortie docs" description={description} canonicalPath="/docs/changelog/" bodyClass="docs-body">
+    <DocsShell currentPath="/docs/changelog/" current="changelog" sections={releases.map(({version}) => ({ id: `v${version}`, title: version }))}>
       <article class="docs-article changelog-article">
         <header class="docs-article-header changelog-header">
           <div class="docs-heading">
@@ -67,7 +67,7 @@ const releases = changelog.releases.map((release) => ({
                 ))}
               </div>
               {release.contributors.length > 0 && (
-                <section class="release-contributors" aria-labelledby={`v${release.version}-contributors`}>
+                <section class="release-contributors" aria-labelledby={`v${release.version} v${release.version}-contributors`}>
                   <h3 id={`v${release.version}-contributors`}>
                     <span class="release-label release-label-contributors">Contributors</span>
                   </h3>

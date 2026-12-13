@@ -1,245 +1,145 @@
 ---
-// The nav is the app's band. One bar on --bg-sidebar, one 1px hairline
-// under it, both CTAs repeated small.
+import Brand from "./Brand.astro";
 import AppleMark from "./AppleMark.astro";
 import GitHubMark from "./GitHubMark.astro";
-import openSourceMetrics from "../data/open-source-metrics.json";
+import Icon from "./Icon.astro";
+import { githubAriaLabel, githubStarsLabel } from "../data/github-stars";
 import { TORTIE_MACOS_DOWNLOAD_URL, TORTIE_REPOSITORY_URL } from "../data/site-links";
 
 interface Props {
   current?: "compare" | "docs" | "changelog";
   overlay?: boolean;
-  sectionLabel?: "compare" | "docs";
 }
-
-const { current, overlay = false, sectionLabel } = Astro.props;
-const sectionMark = current === "compare"
-  ? "11-compare-icon-square"
-  : current === "docs"
-    ? "12-docs-icon-square"
-    : current === "changelog"
-      ? "13-changelog-icon-square"
-      : null;
-const tortieMetrics = openSourceMetrics.projects.find((project) => project.id === "tortie");
-const githubStars = typeof tortieMetrics?.stars === "number" ? tortieMetrics.stars : null;
-const githubStarsLabel = githubStars === null
-  ? null
-  : new Intl.NumberFormat("en-US", {
-      notation: githubStars >= 1_000 ? "compact" : "standard",
-      maximumFractionDigits: 1,
-    }).format(githubStars).toLowerCase();
-const githubAriaLabel = githubStars === null
-  ? "Tortie on GitHub"
-  : "Tortie on GitHub, " + githubStars.toLocaleString("en-US") + " " + (githubStars === 1 ? "star" : "stars");
+const { current, overlay = false } = Astro.props;
+const links = [
+  { title: "Compare", key: "compare", href: "/compare/agent-multiplexers/" },
+  { title: "Docs", key: "docs", href: "/docs/" },
+  { title: "Changelog", key: "changelog", href: "/docs/changelog/" },
+];
 ---
-
+<a class="skip" href="#main-content">Skip to content</a>
 <header class:list={["nav", { "nav-overlay": overlay }]}>
-  <div class="container nav-inner">
-    <a class="lockup nav-lockup" href="/" aria-label="Tortie.sh, home">
-      {sectionMark ? (
-        <picture class="nav-mark nav-section-mark" aria-hidden="true">
-          <source srcset={`/illustrations/pixel-tortie/${sectionMark}.avif`} type="image/avif" />
-          <img src={`/illustrations/pixel-tortie/${sectionMark}.webp`} alt="" width="384" height="384" decoding="async" />
-        </picture>
-      ) : (
-        <img class="nav-mark nav-default-mark" src="/brand/tortie-mark-560.webp" alt="" width="26" height="26" />
-      )}
-      <span class="wordmark" aria-hidden="true"
-        ><span class="wm-name">TORTIE</span><span class="wm-suffix">.sh</span></span
-      >
-      {sectionLabel && <span class="nav-context" aria-hidden="true"><span>/</span>{sectionLabel}</span>}
-    </a>
-    <nav class="nav-actions nav-actions-desktop" aria-label="Primary">
-      <a
-        class="nav-link"
-        href="/compare/agent-multiplexers/"
-        aria-current={current === "compare" ? "page" : undefined}
-      >Compare</a>
-      <a class="nav-link" href="/docs/" aria-current={current === "docs" ? "page" : undefined}>Docs</a>
-      <a class="nav-link" href="/docs/changelog/" aria-current={current === "changelog" ? "page" : undefined}>Changelog</a>
-      <a
-        class="nav-link nav-github"
-        href={TORTIE_REPOSITORY_URL}
-        aria-label={githubAriaLabel}
-        title={githubAriaLabel}
-      >
-        <GitHubMark />
-        {githubStarsLabel && <span class="nav-github-count" aria-hidden="true">{githubStarsLabel}</span>}
-      </a>
-      <a
-        class="btn btn-primary btn-small"
-        href={TORTIE_MACOS_DOWNLOAD_URL}
-        ><AppleMark /> Download for macOS</a
-      >
+  <div class="nav-inner">
+    <Brand section={current} />
+    <nav class="nav-links" aria-label="Primary">
+      {links.map(link => <a class="nav-link" href={link.href} aria-current={current === link.key ? "page" : undefined}>{link.title}</a>)}
     </nav>
-    <div class="nav-mobile">
-      <a class="btn btn-primary btn-small" href={TORTIE_MACOS_DOWNLOAD_URL}><AppleMark /> Download</a>
+    <div class="nav-actions">
+      <a class="nav-link nav-github" href={TORTIE_REPOSITORY_URL} aria-label={githubAriaLabel} title={githubAriaLabel}>
+        <GitHubMark />
+        {githubStarsLabel && <span class="stars" aria-hidden="true"><Icon name="star" size={13} />{githubStarsLabel}</span>}
+      </a>
+      {overlay && (
+        <button type="button" class="tool motion" data-motion-toggle aria-label="Pause motion" title="Pause motion" hidden>
+          <Icon name="pause" size={16} /><Icon name="play" size={16} />
+        </button>
+      )}
+      <a class="btn btn-primary btn-small" href={TORTIE_MACOS_DOWNLOAD_URL} aria-label="Download for macOS">
+        <AppleMark /><span class="platform">Download for macOS</span><span class="short">Download</span>
+      </a>
       <details class="nav-menu">
-        <summary aria-label="Navigation"><span></span><span></span><span></span></summary>
-        <nav aria-label="Mobile primary">
-          <a href="/compare/agent-multiplexers/" aria-current={current === "compare" ? "page" : undefined}>Compare</a>
-          <a href="/docs/" aria-current={current === "docs" ? "page" : undefined}>Docs</a>
-          <a href="/docs/changelog/" aria-current={current === "changelog" ? "page" : undefined}>Changelog</a>
-          <a class="nav-menu-github" href={TORTIE_REPOSITORY_URL} aria-label={githubAriaLabel}>
-            <GitHubMark />
-            <span>GitHub{githubStarsLabel ? " · " + githubStarsLabel : ""}</span>
-          </a>
+        <summary class="tool" aria-label="Navigation menu"><Icon name="menu" size={22} /><Icon name="close" size={20} /></summary>
+        <nav class="menu-panel" aria-label="Mobile navigation">
+          {links.map(link => <a class="nav-link" href={link.href} aria-current={current === link.key ? "page" : undefined}>{link.title}</a>)}
+          <a href={TORTIE_REPOSITORY_URL}><GitHubMark /> GitHub {githubStarsLabel && ` · ${githubStarsLabel}`}</a>
         </nav>
       </details>
     </div>
   </div>
 </header>
-
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const nav = document.querySelector<HTMLElement>("header.nav");
+    const menu = nav?.querySelector("details");
+    if (!nav || !menu) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    document.addEventListener("astro:before-swap", () => controller.abort(), { once: true });
+    const solid = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+    solid();
+    window.addEventListener("scroll", solid, { signal, passive: true });
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Element && (!menu.contains(event.target) || event.target.closest("a"))) menu.open = false;
+    }, { signal });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    }, { signal });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false;
+    }, { signal });
+    matchMedia("(min-width: 861px)").addEventListener("change", () => { menu.open = false; }, { signal });
+  });
+</script>
 <style>
   .nav {
     position: sticky;
     top: 0;
     z-index: var(--z-titlebar);
-    background: #080909;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    height: var(--mast);
+    background: var(--bg-canvas);
+    border-bottom: 1px solid var(--border);
+    transition: background-color .24s, border-color .24s;
   }
-
+  .nav-overlay:not(.scrolled,:has(details[open])) { background: transparent; border-color: transparent; }
+  .nav-inner, .nav-links, .nav-actions, .nav-link, .stars { display: flex; align-items: center; }
   .nav-inner {
-    display: flex;
-    align-items: center;
+    width: min(1300px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
     justify-content: space-between;
-    max-width: 1152px;
-    height: 56px;
-    padding-inline: 24px;
-  }
-
-  .nav-lockup {
-    gap: 9px;
-  }
-
-  .nav-lockup .wordmark {
-    font-size: 15px;
-  }
-
-  .nav-mark {
-    display: block;
-    width: 24px;
-    height: 24px;
-    flex: none;
-  }
-
-  .nav-mark img {
-    display: block;
-    width: 100%;
     height: 100%;
-    object-fit: contain;
+    font: 610 14px/1.3 var(--font-ui);
   }
-
-  .nav-section-mark {
-    width: 32px;
-    height: 32px;
-    margin: -4px;
-  }
-
-  .nav-context {
-    display: inline-flex;
-    gap: 14px;
-    margin-left: 9px;
-    color: #8f949e;
-    font-size: 14px;
-  }
-
-  .nav-context span {
-    color: #3f4248;
-  }
-
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .nav .btn {
-    gap: var(--space-4);
-  }
-
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    height: 36px;
-    padding: 0 var(--space-5);
-    color: var(--text-secondary);
-    font-size: 14px;
-    white-space: nowrap;
-  }
-
-  .nav-link:hover,
-  .nav-link[aria-current="page"] {
-    color: var(--text-primary);
-  }
-
-  .nav-github {
-    gap: 7px;
-    padding-inline: 9px;
-    color: #aeb3bd;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .nav-github :global(.github-mark) { width: 19px; height: 19px; }
-  .nav-github-count { min-width: 1ch; color: inherit; font-size: 13px; line-height: 1; }
-  .nav-github:hover { color: var(--text-primary); }
-
-  .nav-overlay {
+  .nav-links { gap: clamp(22px, 2.35vw, 38px); margin: auto; }
+  .nav-link { min-height: 44px; position: relative; color: var(--text-primary); }
+  .nav-link[aria-current], .nav-link:hover { color: var(--accent); }
+  .nav-links a::after {
+    content: "";
     position: absolute;
-    width: 100%;
-    background: transparent;
-    border-bottom: 0;
+    inset: auto 0 5px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .23s var(--ease-out);
   }
-
-  .nav-overlay .nav-inner {
-    height: 56px;
+  .nav-links a[aria-current]::after, .nav-links a:hover::after { transform: none; }
+  .nav-actions { gap: 20px; }
+  .nav-github { gap: 8px; font-size: 21px; }
+  .stars { gap: 4px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .motion { margin-inline: -10px; }
+  .motion:not([data-paused]) :global(.icon-play), .motion[data-paused] :global(.icon-pause) { display: none; }
+  .short, .nav-menu, .nav-menu summary::-webkit-details-marker { display: none; }
+  .nav-menu summary { cursor: pointer; list-style: none; }
+  .nav-menu[open] :global(.icon-menu), .nav-menu:not([open]) :global(.icon-close) { display: none; }
+  .menu-panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 6px var(--gutter) 14px;
+    max-height: calc(100dvh - var(--mast));
+    overflow: auto;
+    border-bottom: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    box-shadow: 0 18px 32px #08041455;
   }
-
-  .nav-overlay .nav-mark {
-    width: 24px;
-    height: 24px;
+  .menu-panel a { display: flex; align-items: center; gap: 10px; padding-block: 14px; font-size: 16px; }
+  .menu-panel a + a { border-top: 1px solid var(--border); }
+  @media (max-width: 860px) {
+    .nav-links, .nav-github { display: none; }
+    .nav-menu { display: block; margin-right: -8px; }
+    .nav-actions { gap: 8px; }
+    .motion { margin-inline: 0; }
   }
-
-  .nav-overlay .nav-lockup .wordmark {
-    font-size: 15px;
+  @media (max-width: 700px) {
+    .platform { display: none; }
+    .short { display: inline; }
   }
-
-  .nav-overlay .nav-link {
-    color: rgba(232, 234, 237, 0.72);
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
-  }
-
-  .nav .btn-small {
-    height: 38px;
-    padding-inline: 17px;
-  }
-
-  .nav-mobile { display: none; }
-  .nav-menu { position: relative; }
-  .nav-menu summary {
-    display: grid; align-content: center; gap: 4px; width: 32px; height: 32px;
-    padding: 7px; border: 1px solid var(--border-strong); border-radius: var(--r-md);
-    cursor: pointer; list-style: none;
-  }
-  .nav-menu summary::-webkit-details-marker { display: none; }
-  .nav-menu summary span { display: block; height: 1px; background: var(--text-secondary); }
-  .nav-menu nav {
-    position: absolute; top: 38px; right: 0; display: grid; min-width: 168px;
-    padding: var(--space-3); border: 1px solid var(--border-strong);
-    border-radius: var(--r-md); background: var(--bg-surface); box-shadow: var(--shadow-2);
-  }
-  .nav-menu nav a { padding: 9px 10px; color: var(--text-secondary); font-size: 13px; }
-  .nav-menu nav a:hover, .nav-menu nav a[aria-current="page"] { color: var(--text-primary); background: var(--bg-raised); }
-  .nav-menu-github { display: flex; align-items: center; gap: 8px; }
-  .nav-menu-github :global(.github-mark) { width: 16px; height: 16px; }
-
-  @media (max-width: 840px) {
-    .nav-actions-desktop { display: none; }
-    .nav-mobile { display: flex; align-items: center; gap: var(--space-4); }
-  }
-
-  @media (max-width: 390px) {
-    .nav-lockup .wordmark { display: none; }
-    .nav-context { margin-left: 0; }
+  @media (max-width: 365px) {
+    .nav-inner { width: calc(100% - 24px); }
+    .nav-actions { gap: 0; }
+    .btn-small { padding-inline: 10px; }
+    .btn-small :global(.apple-mark) { display: none; }
   }
 </style>

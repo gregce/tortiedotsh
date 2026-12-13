@@ -9,13 +9,13 @@ import Footer from "../components/Footer.astro";
   description="The page you requested does not exist. Return to Tortie, browse the docs, or explore coding-agent comparisons."
   noIndex
 >
-  <Nav context="404" />
-  <main class="not-found">
+  <Nav />
+  <main id="main-content" tabindex="-1" class="not-found">
     <p class="not-found__code">404</p>
     <h1>This trail ends here.</h1>
     <p>The page may have moved. Pick up from one of Tortie's main paths.</p>
     <nav aria-label="Page recovery">
-      <a class="button button--primary" href="/">Return home</a>
+      <a class="btn btn-primary" href="/">Return home</a>
       <a href="/docs/">Read the docs</a>
       <a href="/compare/agent-multiplexers/">Compare tools</a>
     </nav>
@@ -37,7 +37,7 @@ import Footer from "../components/Footer.astro";
 
   .not-found__code {
     margin: 0;
-    color: var(--blue-300);
+    color: var(--accent);
     font: 600 0.82rem/1 var(--font-mono);
     letter-spacing: 0.12em;
   }
@@ -68,7 +68,7 @@ import Footer from "../components/Footer.astro";
     margin-top: 12px;
   }
 
-  nav > a:not(.button) {
-    color: var(--blue-300);
+  nav > a:not(.btn) {
+    color: var(--accent);
   }
 </style>

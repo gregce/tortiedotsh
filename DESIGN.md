@@ -1,43 +1,43 @@
 ---
 name: Tortie.sh
-description: A quiet graphite window onto coding work that keeps living after the app closes.
+description: After Hours pairs a sunset pixel skyline with a real Mac workspace.
 colors:
-  canvas: "#131417"
-  sidebar: "#17181c"
-  surface: "#1b1d22"
-  raised: "#22252b"
-  active: "#2a2e36"
-  border: "#2a2d34"
-  border-strong: "#3a3e48"
-  text-primary: "#e8eaed"
-  text-secondary: "#a8adb8"
-  text-muted: "#838996"
-  action-blue: "#4d9de8"
-  action-blue-hover: "#63acf0"
-  action-blue-text: "#82bfff"
-  attention-amber: "#f5b84a"
+  canvas: "#140e21"
+  sidebar: "#1f172e"
+  surface: "#2e223d"
+  border: "#3c2c48"
+  border-strong: "#685572"
+  text-primary: "#fff8ee"
+  text-secondary: "#e5d9e6"
+  text-muted: "#bcabc5"
+  action: "#ffd0b8"
+  action-hover: "#ffe4d4"
+  action-ink: "#2b1229"
+  link: "#ffb29f"
+  attention: "#f6cc69"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, Helvetica Neue, sans-serif"
-    fontSize: "clamp(2.5rem, 5vw, 4.75rem)"
-    fontWeight: 600
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(57px, 6.5vw, 104px)"
+    fontWeight: 520
+    lineHeight: 1.02
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(37px, 4.25vw, 61px)"
+    fontWeight: 460
     lineHeight: 1.02
     letterSpacing: "-0.035em"
-  headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, Helvetica Neue, sans-serif"
-    fontSize: "clamp(1.75rem, 3vw, 3rem)"
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.025em"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, Helvetica Neue, sans-serif"
-    fontSize: "15px"
-    fontWeight: 400
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 480
     lineHeight: 1.6
 rounded:
   sm: "4px"
-  md: "6px"
+  md: "8px"
   lg: "10px"
+  action: "26px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -46,138 +46,51 @@ spacing:
   xl: "48px"
 components:
   button-primary:
-    backgroundColor: "{colors.action-blue}"
-    textColor: "#ffffff"
-    rounded: "{rounded.md}"
-    padding: "0 22px"
-    height: "44px"
-  button-primary-hover:
-    backgroundColor: "{colors.action-blue-hover}"
-    textColor: "#ffffff"
-    rounded: "{rounded.md}"
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.action-ink}"
+    rounded: "{rounded.action}"
+    padding: "12px 22px"
+    height: "50px"
   button-secondary:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.text-primary}"
-    rounded: "{rounded.md}"
-    padding: "0 22px"
-    height: "44px"
+    rounded: "{rounded.action}"
+    padding: "12px 22px"
+    height: "50px"
 ---
 
-# Design System: Tortie.sh
+# Tortie.sh · After Hours
 
 ## Overview
 
-**Creative North Star: "The Disposable Window"**
-
-Tortie is a quiet, precise window onto work that remains alive beyond the window. The site should feel like a dark studio built around the product: matte graphite materials, hard-working hairlines, generous negative space, and one high-resolution view of Tortie in motion. The surrounding interface stays restrained so the continuity of the work becomes the spectacle.
-
-This world is minimal without feeling empty. Headlines are short and declarative. Product footage is large and specific. Supporting pages become dense only when the task requires it, as in the comparison evidence ledger.
-
-**Key Characteristics:**
-
-- Cool graphite fields with restrained tonal separation.
-- Large product imagery set into a cinematic, low-light stage.
-- Plain, compact copy with an obvious path to download.
-- One blue action accent; amber only for work needing attention.
-- Hairlines and alignment provide structure instead of ornamental cards.
+Tortie keeps coding sessions running beyond the app window. The homepage follows the blue-seamed cat from a rooftop at sunset to a quiet window after midnight. The product stays recognizable throughout. Use the actual Mac screenshot, recordings and interactive demo with sample projects. Leave the product renderer and its colors intact.
 
 ## Colors
 
-The palette is a cool near-black ramp with clear silver text and one calm blue action color.
-
-### Primary
-
-- **Action blue:** Download actions, interactive emphasis, links, and focus.
-
-### Secondary
-
-- **Attention amber:** A semantic signal that a session needs human input. It is never decorative.
-
-### Neutral
-
-- **Studio canvas:** The page base and the darkest cinematic field.
-- **Graphite sidebar and surface:** Navigation, grouped content, and product chrome.
-- **Hairline graphite:** Dividers and control boundaries.
-- **Primary silver:** Headlines and important values.
-- **Secondary and muted silver:** Explanations, metadata, and captions.
-
-**The One Blue Rule.** Blue means action or focus. It should remain rare enough that the download path is unmistakable.
-
-**The Amber Means Human Rule.** Amber appears only when a person is needed or when evidence is explicitly limited.
+The web palette lives in `src/styles/site.css`. Apply cream and lavender type over plum surfaces, peach to navigation and actions, and amber to limited support or attention. Use one filled download action for macOS in each action group. Keep the iPhone link secondary. The app and its embedded demos retain the graphite tokens in `src/styles/tokens.css`.
 
 ## Typography
 
-**Display Font:** System UI with SF Pro Text first on macOS
-
-**Body Font:** System UI with SF Pro Text first on macOS
-
-**Label/Mono Font:** SF Mono, ui-monospace, Menlo for paths, commands, and measured data only
-
-**Character:** Native, calm, and highly legible. Weight and scale make the hierarchy; the typography does not perform “technical” through decoration.
-
-### Hierarchy
-
-- **Display:** Semibold, compact, and no larger than the product stage can balance. Used for the single hero promise.
-- **Headline:** Semibold with tight but readable tracking. Used for feature chapters and page titles.
-- **Title:** Semibold at 18–24px for destinations and local sections.
-- **Body:** Regular at 15–17px, normally held to 65–75 characters.
-- **Label:** Regular or medium at 11–13px for captions and metadata.
-
-**The Short Sentence Rule.** Marketing headlines should fit in one or two compact lines and say one thing.
+Use locally hosted Source Serif 4 for headings, including true italic emphasis on “continues.” Use Manrope for prose and controls, the system monospace for code, and system sans for the TORTIE.sh wordmark. Preserve the cat mark, the 600 weight and .06em tracking on TORTIE and the 400 weight and .02em tracking on .sh. Maintain generous line spacing and a readable line length in long guides.
 
 ## Layout
 
-The marketing site uses a centered 1120px content field with 24px gutters. The hero is an asymmetrical split: concise copy on the left and a wide product-film stage on the right. Feature chapters alternate between a narrow explanation and a broad 16:9 recording slot, separated by hairlines and generous vertical rhythm.
+The home mast overlays the sky until scroll. The promise, platform choices and demo are centered. Keep both the sun and cat clear of the window. On small screens, stack the copy, full skyline and app window without stretching the illustration. The five feature recordings share a filmstrip with explicit controls. A small rooftop route tracks the original five fit-check questions. Follow with three resource rows, the late-night download scene and the site footer.
 
-At tablet and mobile sizes, the split collapses into a single reading order: promise, action, product. Navigation preserves the download action and exposes the remaining destinations through a compact menu. Dense comparison content continues to own its internal horizontal overflow and must never make the page body scroll sideways.
+Documentation keeps its searchable section rail and in-page navigation. The comparison keeps real tables, anchored row labels and product headers. At 320px, only the matrix, long code, data tables and the filmstrip can scroll horizontally.
 
 ## Elevation & Depth
 
-The system is flat by default. Tonal layering and 1px boundaries establish most hierarchy. Soft black shadows are reserved for the product window and transient overlays, where they separate a real object from the dark studio rather than decorate a container.
-
-**The Product Casts the Shadow Rule.** Marketing furniture stays flat. The app window may lift because it is the subject.
+Stars, reflections and the horizon move independently of the real product window. Keep parallax modest and suspend it outside the viewport. Respect reduced motion and expose a motion control. Never move or distort captured product pixels to simulate app activity.
 
 ## Shapes
 
-Corners are gently restrained: 4px for compact controls, 6px for buttons, and 10px for the product window or large media. Hairlines are always 1px. Pills are reserved for tiny status or filter controls, never used as general containers.
+Use rounded primary actions, compact radii on operating controls, and one-pixel borders to separate surfaces. Preserve the square edges of pixel art and the app's native window geometry.
 
 ## Components
 
-### Buttons
-
-- **Shape:** Compact rectangle with a 6px radius.
-- **Primary:** Deep action blue with white text, 44px tall; the label names the action.
-- **Hover / Focus:** A lighter blue hover and a visible blue focus ring.
-- **Secondary:** Transparent graphite with a strong 1px boundary.
-
-### Cards / Containers
-
-- **Corner Style:** Mostly square page regions; large media may use a 10px radius.
-- **Background:** Tonal graphite only.
-- **Shadow Strategy:** Flat at rest except for the staged product window.
-- **Border:** 1px graphite hairline.
-- **Internal Padding:** 16–32px according to density.
-
-### Navigation
-
-The navigation uses one 56px structure across the site: the unchanged TORTIE.sh wordmark, an optional contextual route label, quiet text links, an active-page state, and one persistent blue download action. Only the homepage changes the material by placing that same structure transparently over the studio hero. Mobile navigation must remain keyboard-operable and must not hide access to Compare, Docs, Changelog, or GitHub.
-
-### Evidence matrix
-
-The comparison matrix is a native two-axis table and a deliberately denser sibling of the marketing pages. It preserves compact vendor headers, frozen orientation, explicit uncertainty states, and source-backed claims. It inherits the same graphite, hairline, type, and action rules without adopting the homepage’s cinematic spacing.
-
-## Do's and Don'ts
-
-### Do:
-
-- **Do** make the product footage the largest visual object on the homepage.
-- **Do** use 1px hairlines and alignment to structure page chapters.
-- **Do** preserve native table semantics and contained overflow in Compare.
-- **Do** provide a real static fallback for every video or animated feature.
-
-### Don't:
-
-- **Don't** place a generic app screenshot in a floating rounded card beneath a generic centered hero.
-- **Don't** use gradients, glass effects, neon glows, or technical-looking grids as atmosphere.
-- **Don't** spend amber on decoration or routine actions.
-- **Don't** flatten evidence-backed comparison data into an aggregate score.
+- Keep Compare, Docs, Changelog, GitHub and the direct Mac download in the shared navigation. Use a disclosure at narrow widths.
+- Open the live demo from the poster or its play label. Provide close, full screen where supported, and small-screen zoom. Keep the poster available whenever the dialog is closed.
+- Let readers select, swipe, play, pause and enlarge the original recordings. Support keyboard navigation, deep links and direct access to every feature.
+- Preserve documented, limited, absent, unknown and inapplicable values. Make evidence and review dates accessible without hover. Keep the comparison key, category navigation and shortlist available in full screen.
+- Use visible focus, descriptive alternative text, touch-sized actions and a keyboard exit for each overlay.
