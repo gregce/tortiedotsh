@@ -2,6 +2,45 @@
   "sourceUrl": "https://raw.githubusercontent.com/gregce/tortie/main/CHANGELOG.md",
   "releases": [
     {
+      "version": "0.127.0",
+      "date": "2026-12-23",
+      "summary": "This release gives the keyboard back whenever you close something that sat over your work, so what you type next reaches your session without a click first. Preparing a machine no longer offers an Accept button that it then refuses.",
+      "sections": [
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Preparing a machine whose tmux was built from its latest source no longer offers an Accept button that is then refused; that machine still needs a released tmux before Tortie will use it",
+              "commits": [
+                {
+                  "hash": "85a067ff",
+                  "url": "https://github.com/gregce/tortie/commit/85a067ff"
+                }
+              ]
+            },
+            {
+              "text": "Closing the editor after it filled the window, or closing the keyboard shortcuts list, now gives the keyboard back so you can type into your session at once, where before your keys went nowhere until you clicked. Catch Me Up's shortcut no longer closes the page behind the shortcuts list",
+              "commits": [
+                {
+                  "hash": "217a3c8c",
+                  "url": "https://github.com/gregce/tortie/commit/217a3c8c"
+                }
+              ]
+            },
+            {
+              "text": "Escape out of Go to File or Go to Symbol, cancelling End Session, any other confirmation or New Session, and closing the last editor tab with its × now give the keyboard back where it was, so you can type into your session at once instead of clicking first. Closing the last tab while the editor fills the window now puts your layout back instead of opening the next file filled",
+              "commits": [
+                {
+                  "hash": "ac8eb965",
+                  "url": "https://github.com/gregce/tortie/commit/ac8eb965"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.126.0",
       "date": "2026-12-11",
       "summary": "This release lets a Mac that joins a shared project as an orchestrator use a copy of the code it already has. Files opened from another Mac or a shared project now show the file itself instead of an empty diff.",
